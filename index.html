@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>那达慕斯 · 自我介绍 | 颂礼祝祭与风露手札</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Noto Serif SC"', '"Cinzel"', 'Georgia', 'serif'],
+            display: ['"Cinzel"', '"Noto Serif SC"', 'serif'],
+          },
+          colors: {
+            liturgy: {
+              burgundy: '#7c1d2b',
+              crimson: '#9e2a3b',
+              deepred: '#4c1019',
+              ivory: '#f9f3ea',
+              parchment: '#efe5d6',
+              gold: '#cfa253',
+              goldlight: '#ebd098',
+              mint: '#88d8cb',
+              mintdeep: '#2b7a78',
+              plum: '#241522',
+              night: '#140b12',
+            },
+          },
+          boxShadow: {
+            'card-offset': '8px 8px 0px rgba(124, 29, 43, 0.22)',
+            'card-offset-dark': '8px 8px 0px rgba(207, 162, 83, 0.22)',
+            'frame-gold': '0 0 0 1px rgba(207, 162, 83, 0.45), 0 20px 45px -15px rgba(20, 11, 18, 0.35)',
+          },
+          animation: {
+            'float-gentle': 'floatGentle 6.5s ease-in-out infinite',
+            'sparkle-pulse': 'sparklePulse 3.6s ease-in-out infinite',
+          },
+          keyframes: {
+            floatGentle: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            sparklePulse: {
+              '0%, 100%': { opacity: '0.45', transform: 'scale(0.95) rotate(0deg)' },
+              '50%': { opacity: '1', transform: 'scale(1.08) rotate(12deg)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 圣颂立绘卡背景：酒红菱格、象牙拱门与半调网点质感 */
+    .liturgy-backdrop {
+      background-color: #f9f3ea;
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(136, 216, 203, 0.22), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(158, 42, 59, 0.14), transparent 40%),
+        radial-gradient(#7c1d2b 0.75px, transparent 0.75px);
+      background-size: 100% 100%, 100% 100%, 14px 14px;
+    }
+
+    .dark .liturgy-backdrop {
+      background-color: #140b12;
+      background-image:
+        radial-gradient(circle at 16% 14%, rgba(136, 216, 203, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(158, 42, 59, 0.28), transparent 42%),
+        radial-gradient(rgba(207, 162, 83, 0.18) 0.75px, transparent 0.75px);
+      background-size: 100% 100%, 100% 100%, 14px 14px;
+    }
+
+    /* 错位硬边描边与半调网点卡片 */
+    .halftone-card {
+      position: relative;
+      background-image: radial-gradient(rgba(124, 29, 43, 0.08) 1px, transparent 1px);
+      background-size: 8px 8px;
+    }
+
+    .dark .halftone-card {
+      background-image: radial-gradient(rgba(235, 208, 152, 0.08) 1px, transparent 1px);
+      background-size: 8px 8px;
+    }
+
+    .offset-border-mint {
+      box-shadow: 7px 7px 0px #88d8cb, 7px 7px 0px 1.5px #4c1019;
+    }
+
+    .dark .offset-border-mint {
+      box-shadow: 7px 7px 0px #2b7a78, 7px 7px 0px 1.5px #cfa253;
+    }
+
+    .arch-top {
+      border-top-left-radius: 9999px;
+      border-top-right-radius: 9999px;
+    }
+
+    .gold-rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(207, 162, 83, 0.75), transparent);
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body class="liturgy-backdrop text-liturgy-deepred dark:text-liturgy-ivory min-h-screen antialiased selection:bg-liturgy-mint/50 selection:text-liturgy-deepred transition-colors duration-300">
+  <!-- 背景装饰：旋转星芒与圣颂光环 -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10" aria-hidden="true">
+    <svg class="hidden md:block absolute -top-20 -right-20 w-[420px] h-[420px] text-liturgy-burgundy/10 dark:text-liturgy-gold/10" viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 6" />
+      <circle cx="100" cy="100" r="68" stroke="currentColor" stroke-width="1" />
+      <path d="M100 6 L104 20 L118 24 L104 28 L100 42 L96 28 L82 24 L96 20 Z" fill="currentColor" />
+      <path d="M100 158 L104 172 L118 176 L104 180 L100 194 L96 180 L82 176 L96 172 Z" fill="currentColor" />
+    </svg>
+    <div class="hidden sm:block absolute bottom-12 left-8 w-56 h-56 rounded-full bg-liturgy-mint/20 dark:bg-liturgy-mint/10 blur-3xl"></div>
+  </div>
+
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-40 border-b border-liturgy-gold/35 bg-liturgy-ivory/88 dark:bg-liturgy-night/88 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <!-- 猫耳礼帽与红宝石颂徽 -->
+        <span class="relative w-10 h-10 rounded-2xl flex items-center justify-center bg-liturgy-burgundy text-liturgy-ivory border border-liturgy-gold shadow-sm group-hover:bg-liturgy-crimson transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+            <path d="M5 9L7 4L10 7.5" stroke="#ebd098" />
+            <path d="M19 9L17 4L14 7.5" stroke="#ebd098" />
+            <path d="M4 13C4 9 7.6 7 12 7C16.4 7 20 9 20 13C20 16.5 16.5 19 12 19C7.5 19 4 16.5 4 13Z" />
+            <circle cx="12" cy="13" r="1.8" fill="#ebd098" stroke="none" />
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <div class="font-serif font-bold text-base sm:text-lg tracking-wider text-liturgy-deepred dark:text-liturgy-ivory">
+            那达慕斯
+          </div>
+          <div class="font-display text-[10px] tracking-[0.2em] uppercase text-liturgy-burgundy dark:text-liturgy-goldlight">
+            Nadâmeaus · Chant &amp; Brume
+          </div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-liturgy-deepred/80 dark:text-liturgy-ivory/80">
+        <a href="#about" class="hover:text-liturgy-burgundy dark:hover:text-liturgy-goldlight transition-colors" data-i18n="navAbout">关于我</a>
+        <a href="#rituals" class="hover:text-liturgy-burgundy dark:hover:text-liturgy-goldlight transition-colors" data-i18n="navRituals">祝祭律动</a>
+        <a href="#notes" class="hover:text-liturgy-burgundy dark:hover:text-liturgy-goldlight transition-colors" data-i18n="navNotes">手札逸闻</a>
+        <a href="#contact" class="hover:text-liturgy-burgundy dark:hover:text-liturgy-goldlight transition-colors" data-i18n="navContact">投递书信</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <!-- 设置按钮（含“关于”及法律声明） -->
+        <button
+          id="settingsToggle"
+          type="button"
+          aria-label="打开设置与关于"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-liturgy-gold/55 bg-white/85 dark:bg-liturgy-plum text-liturgy-burgundy dark:text-liturgy-goldlight hover:border-liturgy-burgundy dark:hover:border-liturgy-gold transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span data-i18n="settingsBtn">设置</span>
+        </button>
+
+        <!-- 中/法双语切换 -->
+        <button
+          id="langToggle"
+          type="button"
+          aria-label="切换中文与法语"
+          class="px-3 py-2 rounded-xl text-xs font-bold border border-liturgy-gold/55 bg-white/85 dark:bg-liturgy-plum text-liturgy-burgundy dark:text-liturgy-goldlight hover:border-liturgy-burgundy dark:hover:border-liturgy-gold transition-all cursor-pointer"
+        >
+          FR / 中
+        </button>
+
+        <!-- 明暗主题切换 -->
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="切换明暗主题"
+          class="p-2.5 rounded-xl border border-liturgy-gold/55 bg-white/85 dark:bg-liturgy-plum text-liturgy-burgundy dark:text-liturgy-goldlight hover:border-liturgy-burgundy dark:hover:border-liturgy-gold transition-all cursor-pointer"
+        >
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <a
+          href="#contact"
+          data-i18n="navWrite"
+          class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-liturgy-burgundy hover:bg-liturgy-crimson text-liturgy-ivory border border-liturgy-gold/60 shadow-sm transition-all"
+        >
+          写信给我
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- 首屏：颂礼竖幅铭牌 + 粉发猫耳礼帽徽记 -->
+    <section class="pt-10 pb-16 lg:pt-16 lg:pb-24 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- 左侧文案区 -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-liturgy-burgundy text-liturgy-ivory border border-liturgy-gold/70 text-xs font-medium shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-liturgy-mint"></span>
+          <span data-i18n="heroBadge">颂礼祝祭 · 猫耳礼帽 · 爱凑热闹的解惑者</span>
+        </div>
+
+        <h1 id="heroTitle" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.16] text-liturgy-deepred dark:text-liturgy-ivory">
+          你好，我是
+          <span class="text-liturgy-burgundy dark:text-liturgy-goldlight underline decoration-liturgy-gold/60 decoration-2 underline-offset-8">
+            那达慕斯
+          </span>
+        </h1>
+
+        <p data-i18n="heroQuote" class="font-serif italic text-lg sm:text-xl text-liturgy-crimson dark:text-liturgy-mint leading-relaxed">
+          “以颂礼之词轻启晨光，再趁着微风溜进热闹与故事里。”
+        </p>
+
+        <p data-i18n="heroDesc" class="text-base sm:text-[17px] text-liturgy-deepred/85 dark:text-liturgy-ivory/85 leading-relaxed max-w-2xl">
+          酒红披风、象牙白衬衣与鎏金纹章勾勒出祝祭司仪的温和仪态，粉发与猫耳礼帽下却藏着一颗俏皮灵动的心。既能庄重吟咏、稳妥解惑，也喜欢在人声鼎沸处听风看戏，把平淡日子谱成轻快的曲调。
+        </p>
+
+        <!-- 特征徽章 -->
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <span data-i18n="tag1" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-liturgy-burgundy/10 dark:bg-liturgy-crimson/30 text-liturgy-burgundy dark:text-liturgy-goldlight border border-liturgy-burgundy/30 dark:border-liturgy-gold/35">
+            ✦ 酒红鎏金 · 颂礼仪态
+          </span>
+          <span data-i18n="tag2" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-liturgy-mint/35 dark:bg-liturgy-mintdeep/35 text-liturgy-deepred dark:text-liturgy-mint border border-liturgy-mintdeep/35">
+            ✦ 雾雨轻护 · 灵动跳跃
+          </span>
+          <span data-i18n="tag3" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white/80 dark:bg-liturgy-plum/80 text-liturgy-deepred dark:text-liturgy-ivory border border-liturgy-gold/40">
+            ✦ 爱凑热闹 · 乐于解惑
+          </span>
+        </div>
+
+        <!-- 行动按钮 -->
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <a
+            href="#rituals"
+            data-i18n="ctaExplore"
+            class="px-6 py-3 rounded-2xl text-sm font-semibold bg-liturgy-burgundy hover:bg-liturgy-crimson text-liturgy-ivory border border-liturgy-gold shadow-sm transition-all"
+          >
+            探索祝祭日常
+          </a>
+          <button
+            type="button"
+            data-copy="dahminou@nadameaus.vip"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold border border-liturgy-gold/60 bg-white/85 dark:bg-liturgy-plum text-liturgy-deepred dark:text-liturgy-ivory hover:border-liturgy-burgundy dark:hover:border-liturgy-goldlight transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-liturgy-burgundy dark:text-liturgy-goldlight" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span data-i18n="copyMailBtn">复制邮箱：dahminou@nadameaus.vip</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 右侧：圣颂立绘框 + 粉发猫耳礼帽徽章 + 签语 -->
+      <div class="lg:col-span-5">
+        <div class="halftone-card offset-border-mint rounded-[2rem] p-5 sm:p-7 bg-liturgy-ivory/95 dark:bg-liturgy-plum/95 border-2 border-liturgy-burgundy/80 dark:border-liturgy-gold/70 animate-float-gentle">
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <span data-i18n="ribbonTag" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-liturgy-burgundy text-liturgy-ivory border border-liturgy-gold text-xs font-serif font-semibold tracking-widest">
+              <span>❖</span>
+              <span>颂礼祝祭</span>
+            </span>
+            <span data-i18n="statusBadge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-liturgy-mint/35 text-liturgy-deepred dark:text-liturgy-mint border border-liturgy-mintdeep/30">
+              在场 · 聆听中
+            </span>
+          </div>
+
+          <!-- 拱门圣颂徽章插画 -->
+          <div class="arch-top pt-6 pb-5 px-4 bg-gradient-to-b from-liturgy-mint/35 via-white/80 to-liturgy-parchment/90 dark:from-liturgy-crimson/35 dark:via-liturgy-night/80 dark:to-liturgy-plum border border-liturgy-gold/50 text-center relative">
+            <svg class="w-5 h-5 text-liturgy-gold absolute top-5 left-5 animate-sparkle-pulse" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z" />
+            </svg>
+            <svg class="w-5 h-5 text-liturgy-gold absolute top-5 right-5 animate-sparkle-pulse" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z" />
+            </svg>
+
+            <div class="mx-auto w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center">
+              <svg class="w-full h-full" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="70" cy="74" r="54" stroke="#cfa253" stroke-width="1.5" stroke-dasharray="3 5" />
+                <circle cx="70" cy="74" r="46" fill="#f9f3ea" fill-opacity="0.75" stroke="#7c1d2b" stroke-width="2" />
+                <path d="M36 52L42 29L58 43" fill="#2b2129" stroke="#cfa253" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M104 52L98 29L82 43" fill="#2b2129" stroke="#cfa253" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M34 62C34 43 50 34 70 34C90 34 106 43 106 62" fill="#f9f3ea" stroke="#7c1d2b" stroke-width="2.5" />
+                <path d="M56 38L63 29L70 36L77 29L84 38" stroke="#cfa253" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="70" cy="35" r="3" fill="#9e2a3b" />
+                <path d="M40 72C38 56 50 46 70 46C90 46 102 56 100 72C97 66 91 64 87 68C83 61 76 60 70 65C64 60 57 61 53 68C49 64 43 66 40 72Z" fill="#f4b6c2" stroke="#4c1019" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="57" cy="78" r="3.4" fill="#4c1019" />
+                <circle cx="83" cy="78" r="3.4" fill="#4c1019" />
+                <path d="M64 88C67 92 73 92 76 88" stroke="#7c1d2b" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M54 104L70 112L86 104L70 122Z" fill="#7c1d2b" stroke="#cfa253" stroke-width="1.8" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <h2 data-i18n="cardName" class="font-serif text-2xl font-bold text-liturgy-deepred dark:text-liturgy-ivory mt-1">
+              那达慕斯
+            </h2>
+            <p data-i18n="cardSub" class="text-xs sm:text-sm text-liturgy-deepred/75 dark:text-liturgy-ivory/75 mt-1 px-2">
+              助祭般的从容礼数，加上随时准备凑热闹的好奇心
+            </p>
+          </div>
+
+          <div class="gold-rule my-5"></div>
+
+          <!-- 微风签语 -->
+          <div class="rounded-2xl p-4 bg-white/80 dark:bg-liturgy-night/80 border border-liturgy-gold/40">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span data-i18n="blessingLabel" class="text-xs font-bold tracking-wide text-liturgy-burgundy dark:text-liturgy-goldlight">
+                ✦ 今日祝祭签语
+              </span>
+              <button
+                id="nextBlessingBtn"
+                type="button"
+                data-i18n="nextBlessingBtn"
+                class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-liturgy-burgundy text-liturgy-ivory hover:bg-liturgy-crimson transition-colors cursor-pointer"
+              >
+                换一句
+              </button>
+            </div>
+            <p id="blessingQuote" class="font-serif text-sm text-liturgy-deepred dark:text-liturgy-ivory leading-relaxed min-h-[2.8rem] transition-opacity duration-200">
+              “颂词不必总是庄严，有时一句轻巧的问候，就能点亮整座庭院。”
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-rule"></div>
+
+    <!-- 关于我：三张圣颂格纹卡片 -->
+    <section id="about" class="py-16 lg:py-20">
+      <div class="max-w-2xl mb-10">
+        <span class="font-display text-xs tracking-[0.22em] uppercase text-liturgy-burgundy dark:text-liturgy-goldlight">About Me</span>
+        <h2 data-i18n="aboutTitle" class="font-serif text-3xl sm:text-4xl font-bold text-liturgy-deepred dark:text-liturgy-ivory mt-2">
+          礼赞之外，还有风与好奇
+        </h2>
+        <p data-i18n="aboutDesc" class="text-liturgy-deepred/80 dark:text-liturgy-ivory/80 mt-3 text-sm sm:text-base">
+          像披着酒红丝带与鎏金徽章的少年祝祭者，既有认真倾听的分寸，也有看见新鲜事就忍不住凑近的鲜活劲头。
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="halftone-card rounded-2xl p-6 bg-white/90 dark:bg-liturgy-plum/90 border-2 border-liturgy-burgundy/25 dark:border-liturgy-gold/30 shadow-card-offset dark:shadow-card-offset-dark">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-liturgy-burgundy text-liturgy-goldlight font-serif font-bold text-lg mb-4 border border-liturgy-gold/50">
+            ✦
+          </div>
+          <h3 data-i18n="aboutC1Title" class="font-serif text-xl font-bold text-liturgy-deepred dark:text-liturgy-ivory mb-2">祝祭般的分寸</h3>
+          <p data-i18n="aboutC1Desc" class="text-sm text-liturgy-deepred/80 dark:text-liturgy-ivory/80 leading-relaxed">
+            做事讲究秩序、美感与清晰表达。无论是整理思路、撰写内容还是回应他人，都力求温柔得体、让人感到安心。
+          </p>
+        </article>
+
+        <article class="halftone-card rounded-2xl p-6 bg-white/90 dark:bg-liturgy-plum/90 border-2 border-liturgy-burgundy/25 dark:border-liturgy-gold/30 shadow-card-offset dark:shadow-card-offset-dark">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-liturgy-mint/45 text-liturgy-deepred font-serif font-bold text-lg mb-4 border border-liturgy-mintdeep/40">
+            ◈
+          </div>
+          <h3 data-i18n="aboutC2Title" class="font-serif text-xl font-bold text-liturgy-deepred dark:text-liturgy-ivory mb-2">顺手解惑的灵巧</h3>
+          <p data-i18n="aboutC2Desc" class="text-sm text-liturgy-deepred/80 dark:text-liturgy-ivory/80 leading-relaxed">
+            面对绕弯子的难题或卡住的节点，喜欢抽丝剥茧、换个角度切入，用轻快而不费力的思路帮人理清头绪。
+          </p>
+        </article>
+
+        <article class="halftone-card rounded-2xl p-6 bg-white/90 dark:bg-liturgy-plum/90 border-2 border-liturgy-burgundy/25 dark:border-liturgy-gold/30 shadow-card-offset dark:shadow-card-offset-dark">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-liturgy-crimson text-liturgy-ivory font-serif font-bold text-lg mb-4 border border-liturgy-gold/50">
+            ♪
+          </div>
+          <h3 data-i18n="aboutC3Title" class="font-serif text-xl font-bold text-liturgy-deepred dark:text-liturgy-ivory mb-2">爱凑热闹的欢喜</h3>
+          <p data-i18n="aboutC3Desc" class="text-sm text-liturgy-deepred/80 dark:text-liturgy-ivory/80 leading-relaxed">
+            不喜欢死气沉沉的角落，哪里有故事、灵感或笑声，总想靠过去听一耳朵、聊上几句，让气氛变得生动起来。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <div class="gold-rule"></div>
+
+    <!-- 祝祭律动：日常三幕 -->
+    <section id="rituals" class="py-16 lg:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-display text-xs tracking-[0.22em] uppercase text-liturgy-burgundy dark:text-liturgy-goldlight">Ritual &amp; Breeze</span>
+          <h2 data-i18n="ritualsTitle" class="font-serif text-3xl sm:text-4xl font-bold text-liturgy-deepred dark:text-liturgy-ivory mt-2">
+            祝祭与风的律动
+          </h2>
+        </div>
+        <p data-i18n="ritualsSub" class="text-sm text-liturgy-deepred/75 dark:text-liturgy-ivory/75">
+          像翻开一册烫金手札，既有庄重段落，也有轻盈批注。
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="rounded-2xl p-6 bg-gradient-to-b from-white/95 to-liturgy-parchment/80 dark:from-liturgy-plum/95 dark:to-liturgy-night border border-liturgy-gold/45">
+          <div class="text-xs font-display tracking-widest text-liturgy-burgundy dark:text-liturgy-goldlight mb-2">ACT I · HYMN</div>
+          <h3 data-i18n="r1Title" class="font-serif text-lg font-bold text-liturgy-deepred dark:text-liturgy-ivory mb-2">轻吟开场 · 温和破冰</h3>
+          <p data-i18n="r1Desc" class="text-sm text-liturgy-deepred/80 dark:text-liturgy-ivory/80 leading-relaxed">
+            用礼貌与真诚拉开序幕，让初次相识或陌生话题都能自然展开，不生硬、不拘谨。
+          </p>
+        </div>
+
+        <div class="rounded-2xl p-6 bg-gradient-to-b from-white/95 to-liturgy-mint/20 dark:from-liturgy-plum/95 dark:to-liturgy-mintdeep/20 border border-liturgy-mintdeep/35">
+          <div class="text-xs font-display tracking-widest text-liturgy-mintdeep dark:text-liturgy-mint mb-2">ACT II · MIST</div>
+          <h3 data-i18n="r2Title" class="font-serif text-lg font-bold text-liturgy-deepred dark:text-liturgy-ivory mb-2">雾中寻光 · 妙手解惑</h3>
+          <p data-i18n="r2Desc" class="text-sm text-liturgy-deepred/80 dark:text-liturgy-ivory/80 leading-relaxed">
+            在细节里捕捉线索，把看似缠绕的问题拆成清晰步骤，让灵感与答案顺着微风浮现。
+          </p>
+        </div>
+
+        <div class="rounded-2xl p-6 bg-gradient-to-b from-white/95 to-liturgy-crimson/10 dark:from-liturgy-plum/95 dark:to-liturgy-crimson/25 border border-liturgy-burgundy/35 dark:border-liturgy-gold/35">
+          <div class="text-xs font-display tracking-widest text-liturgy-crimson dark:text-liturgy-goldlight mb-2">ACT III · CHORUS</div>
+          <h3 data-i18n="r3Title" class="font-serif text-lg font-bold text-liturgy-deepred dark:text-liturgy-ivory mb-2">结伴同行 · 笑语相随</h3>
+          <p data-i18n="r3Desc" class="text-sm text-liturgy-deepred/80 dark:text-liturgy-ivory/80 leading-relaxed">
+            把创作与交流当作一场共同参与的庆典，愿意倾听你的故事，也乐意一起把好点子变成现实。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-rule"></div>
+
+    <!-- 手札逸闻：可切换标签 -->
+    <section id="notes" class="py-16 lg:py-20">
+      <div class="halftone-card rounded-[2rem] p-6 sm:p-10 bg-white/90 dark:bg-liturgy-plum/90 border-2 border-liturgy-burgundy/30 dark:border-liturgy-gold/40">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-liturgy-gold/30">
+          <div>
+            <span class="font-display text-xs tracking-[0.22em] uppercase text-liturgy-burgundy dark:text-liturgy-goldlight">Notes &amp; Tales</span>
+            <h2 data-i18n="notesTitle" class="font-serif text-2xl sm:text-3xl font-bold text-liturgy-deepred dark:text-liturgy-ivory mt-1">
+              祝祭台旁的手札
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="手札分类">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-tab="greeting"
+              data-i18n="tabGreeting"
+              class="note-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-liturgy-burgundy text-liturgy-ivory border border-liturgy-gold/60 transition-all cursor-pointer"
+            >
+              初见祝词
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tab="curiosity"
+              data-i18n="tabCuriosity"
+              class="note-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-liturgy-parchment dark:bg-liturgy-night text-liturgy-deepred dark:text-liturgy-ivory/80 hover:border-liturgy-burgundy border border-transparent transition-all cursor-pointer"
+            >
+              热闹趣闻
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tab="letters"
+              data-i18n="tabLetters"
+              class="note-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-liturgy-parchment dark:bg-liturgy-night text-liturgy-deepred dark:text-liturgy-ivory/80 hover:border-liturgy-burgundy border border-transparent transition-all cursor-pointer"
+            >
+              书信往来
+            </button>
+          </div>
+        </div>
+
+        <div id="noteContent" class="pt-6 text-liturgy-deepred/90 dark:text-liturgy-ivory/90 space-y-3 text-sm sm:text-base leading-relaxed">
+          <p class="font-serif text-lg font-semibold text-liturgy-deepred dark:text-liturgy-goldlight">
+            很高兴在酒红丝带与微风拂过的时刻与你相遇。
+          </p>
+          <p>
+            我是<strong>那达慕斯</strong>。无论你是来聊创作灵感、分享旅途中的小插曲，还是想找个人说说心里话，我都带着祝祭般的诚意与好奇心认真倾听。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-rule"></div>
+
+    <!-- 联系我：专属信箱与写信草稿 -->
+    <section id="contact" class="py-16 lg:py-24">
+      <div class="max-w-2xl mb-10">
+        <span class="font-display text-xs tracking-[0.22em] uppercase text-liturgy-burgundy dark:text-liturgy-goldlight">Correspondence</span>
+        <h2 data-i18n="contactTitle" class="font-serif text-3xl sm:text-4xl font-bold text-liturgy-deepred dark:text-liturgy-ivory mt-2">
+          寄一封信给那达慕斯
+        </h2>
+        <p data-i18n="contactDesc" class="text-liturgy-deepred/80 dark:text-liturgy-ivory/80 mt-3 text-sm sm:text-base">
+          无论是合作邀约、创意探讨还是随笔问候，都欢迎投递到我的信箱，或在这里拟好草稿后一键发出。
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 rounded-3xl p-6 sm:p-8 bg-liturgy-burgundy text-liturgy-ivory border-2 border-liturgy-gold/70 shadow-frame-gold space-y-6">
+          <div>
+            <div data-i18n="mailLabel" class="text-xs font-semibold uppercase tracking-wider text-liturgy-goldlight">
+              专属联络信箱
+            </div>
+            <div class="mt-2.5 flex items-center justify-between gap-2 p-3.5 rounded-2xl bg-liturgy-night/75 border border-liturgy-gold/45">
+              <a
+                href="mailto:dahminou@nadameaus.vip"
+                class="font-mono text-sm sm:text-base font-semibold text-liturgy-mint hover:underline break-all"
+              >
+                dahminou@nadameaus.vip
+              </a>
+              <button
+                type="button"
+                data-copy="dahminou@nadameaus.vip"
+                data-i18n="copyShortBtn"
+                aria-label="复制邮箱地址"
+                class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-liturgy-gold text-liturgy-deepred hover:bg-liturgy-goldlight transition-colors cursor-pointer"
+              >
+                复制
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm text-liturgy-ivory/90">
+            <div class="flex items-start gap-2.5">
+              <span class="text-liturgy-goldlight font-bold">✦</span>
+              <span data-i18n="mailTip1">写明主题与你的想法，我会更快梳理并回应你的来信。</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="text-liturgy-goldlight font-bold">✦</span>
+              <span data-i18n="mailTip2">日常交流、故事分享、设计/内容协作均欢迎。</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="contactForm" class="lg:col-span-7 rounded-3xl p-6 sm:p-8 bg-white/90 dark:bg-liturgy-plum/90 border-2 border-liturgy-gold/40 shadow-sm space-y-5">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="senderName" data-i18n="labelName" class="block text-xs font-semibold text-liturgy-deepred dark:text-liturgy-ivory mb-1.5">
+                你的称呼
+              </label>
+              <input
+                id="senderName"
+                type="text"
+                placeholder="例如：旅人 / 某位听众"
+                class="w-full px-4 py-2.5 rounded-xl bg-liturgy-ivory/80 dark:bg-liturgy-night/80 border border-liturgy-gold/35 text-sm text-liturgy-deepred dark:text-liturgy-ivory placeholder:text-liturgy-deepred/40 dark:placeholder:text-liturgy-ivory/40 focus:outline-none focus:border-liturgy-burgundy dark:focus:border-liturgy-gold transition-colors"
+              />
+            </div>
+            <div>
+              <label for="senderEmail" data-i18n="labelEmail" class="block text-xs font-semibold text-liturgy-deepred dark:text-liturgy-ivory mb-1.5">
+                你的回信邮箱（选填）
+              </label>
+              <input
+                id="senderEmail"
+                type="email"
+                placeholder="name@example.com"
+                class="w-full px-4 py-2.5 rounded-xl bg-liturgy-ivory/80 dark:bg-liturgy-night/80 border border-liturgy-gold/35 text-sm text-liturgy-deepred dark:text-liturgy-ivory placeholder:text-liturgy-deepred/40 dark:placeholder:text-liturgy-ivory/40 focus:outline-none focus:border-liturgy-burgundy dark:focus:border-liturgy-gold transition-colors"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="messageBody" data-i18n="labelMsg" class="block text-xs font-semibold text-liturgy-deepred dark:text-liturgy-ivory mb-1.5">
+              信件内容
+            </label>
+            <textarea
+              id="messageBody"
+              rows="4"
+              placeholder="写下你想对那达慕斯说的话、交流的主题或合作细节……"
+              class="w-full px-4 py-3 rounded-xl bg-liturgy-ivory/80 dark:bg-liturgy-night/80 border border-liturgy-gold/35 text-sm text-liturgy-deepred dark:text-liturgy-ivory placeholder:text-liturgy-deepred/40 dark:placeholder:text-liturgy-ivory/40 focus:outline-none focus:border-liturgy-burgundy dark:focus:border-liturgy-gold transition-colors resize-y"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="submit"
+              data-i18n="sendMailBtn"
+              class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-liturgy-burgundy hover:bg-liturgy-crimson text-liturgy-ivory border border-liturgy-gold/60 shadow-sm transition-all cursor-pointer"
+            >
+              打开邮件客户端发送
+            </button>
+            <button
+              id="copyDraftBtn"
+              type="button"
+              data-i18n="copyDraftBtn"
+              class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-liturgy-gold/55 bg-liturgy-parchment/80 dark:bg-liturgy-night text-liturgy-deepred dark:text-liturgy-ivory hover:border-liturgy-burgundy transition-colors cursor-pointer"
+            >
+              复制信件草稿
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚：GitHub 图标与署名 -->
+  <footer class="border-t border-liturgy-gold/40 bg-liturgy-ivory/80 dark:bg-liturgy-night/85 py-8 text-xs sm:text-sm text-liturgy-deepred/75 dark:text-liturgy-ivory/75">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        <span data-i18n="footerName" class="font-serif font-bold text-liturgy-deepred dark:text-liturgy-goldlight">那达慕斯</span>
+        <span>·</span>
+        <span data-i18n="footerBless">愿颂歌与微风伴你一路顺遂</span>
+      </div>
+
+      <div class="inline-flex items-center gap-2 text-xs font-medium text-liturgy-deepred dark:text-liturgy-ivory">
+        <svg class="w-4 h-4 text-liturgy-burgundy dark:text-liturgy-goldlight shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+        </svg>
+        <span>Powered by GitHub &amp; 雾杆Throten</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 设置与关于弹窗 -->
+  <div
+    id="settingsModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-liturgy-night/70 backdrop-blur-sm"
+  >
+    <div class="halftone-card w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl p-6 sm:p-8 bg-liturgy-ivory dark:bg-liturgy-plum border-2 border-liturgy-burgundy dark:border-liturgy-gold shadow-frame-gold text-liturgy-deepred dark:text-liturgy-ivory space-y-6">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-liturgy-gold/40">
+        <div>
+          <span class="font-display text-xs tracking-[0.2em] uppercase text-liturgy-burgundy dark:text-liturgy-goldlight">Settings &amp; About</span>
+          <h2 id="modalTitle" data-i18n="modalHeading" class="font-serif text-2xl font-bold mt-1">设置 · 关于</h2>
+        </div>
+        <button
+          id="closeSettingsBtn"
+          type="button"
+          aria-label="关闭设置窗口"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-liturgy-burgundy text-liturgy-ivory hover:bg-liturgy-crimson border border-liturgy-gold/60 transition-colors cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- 快捷偏好开关 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-white/80 dark:bg-liturgy-night/75 border border-liturgy-gold/35">
+        <span data-i18n="modalQuickPref" class="text-xs sm:text-sm font-semibold">快捷偏好设置</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="modalLangBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold border border-liturgy-gold/60 bg-liturgy-parchment dark:bg-liturgy-plum text-liturgy-burgundy dark:text-liturgy-goldlight hover:border-liturgy-burgundy transition-colors cursor-pointer"
+          >
+            FR / 中
+          </button>
+          <button
+            id="modalThemeBtn"
+            type="button"
+            data-i18n="modalThemeBtn"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold border border-liturgy-gold/60 bg-liturgy-parchment dark:bg-liturgy-plum text-liturgy-burgundy dark:text-liturgy-goldlight hover:border-liturgy-burgundy transition-colors cursor-pointer"
+          >
+            切换明暗主题
+          </button>
+        </div>
+      </div>
+
+      <!-- 关于与三项声明 -->
+      <div class="space-y-4 text-xs sm:text-sm leading-relaxed">
+        <div class="flex items-center gap-2 font-serif text-base font-bold text-liturgy-burgundy dark:text-liturgy-goldlight">
+          <span>❖</span>
+          <span data-i18n="aboutSectionTitle">关于与法律声明</span>
+        </div>
+
+        <!-- 1. 非注册 IP 与法律信息 -->
+        <div class="rounded-2xl p-4 sm:p-5 bg-white/85 dark:bg-liturgy-night/80 border border-liturgy-gold/40 space-y-2">
+          <h3 data-i18n="legal1Title" class="font-bold text-liturgy-burgundy dark:text-liturgy-goldlight">
+            1. 非注册 IP 声明与法律信息
+          </h3>
+          <p data-i18n="legal1Body" class="text-liturgy-deepred/90 dark:text-liturgy-ivory/90">
+            明确声明：<strong>那达慕斯 / Nadâmeaus</strong> 不是一个注册 IP，不构成任何注册商标、已登记知识产权或官方商业品牌。本页面仅用于个人自我介绍、风格展示与交流联络；页面中涉及的游戏视觉风格、同人审美或创作灵感仅作表达参考，相关游戏作品及官方元素之知识产权归各自权利人所有。使用本页面信息或进行联络时，请遵守所在国家及地区的相关法律法规与网络规范；因不当使用或擅自曲解本页面内容所引发的法律责任与纠纷，均由行为人自行承担，本页面与创作者不承担超出法定范围的连带责任。
+          </p>
+        </div>
+
+        <!-- 2. 法语翻译声明 -->
+        <div class="rounded-2xl p-4 sm:p-5 bg-white/85 dark:bg-liturgy-night/80 border border-liturgy-gold/40 space-y-2">
+          <h3 data-i18n="legal2Title" class="font-bold text-liturgy-burgundy dark:text-liturgy-goldlight">
+            2. 法语翻译声明
+          </h3>
+          <p data-i18n="legal2Body" class="text-liturgy-deepred/90 dark:text-liturgy-ivory/90">
+            本页面中的法语翻译完全由 <strong>Google</strong> 生成，未经人工精简、润色或母语审校，<strong>可能存在语义偏差、表达不够简练或错漏</strong>。若涉及正式沟通、严肃事务或精确表达，请以中文原文或联络邮箱 <span class="font-mono underline">dahminou@nadameaus.vip</span> 确认核对，切勿将机器生成的法语译文视为经过权威校定的正式文本。
+          </p>
+        </div>
+
+        <!-- 3. GitHub 前端文件与源码辅助必究及法律信息 -->
+        <div class="rounded-2xl p-4 sm:p-5 bg-white/85 dark:bg-liturgy-night/80 border border-liturgy-crimson/45 dark:border-liturgy-gold/50 space-y-2">
+          <h3 data-i18n="legal3Title" class="font-bold text-liturgy-crimson dark:text-liturgy-goldlight">
+            3. GitHub 前端文件与源码辅助声明及法律信息
+          </h3>
+          <p data-i18n="legal3Body" class="text-liturgy-deepred/90 dark:text-liturgy-ivory/90">
+            本页面为 <strong>GitHub 前端文件</strong>（由 <strong>雾杆Throten</strong> 维护与发布）。任何协助、教唆、提供工具或以任何方式辅助他人篡改、劫持、仿冒、恶意注入、抓取滥用或破坏本前端源码与托管服务的行为，<strong>必究</strong>！创作者及权利方保留依据《著作权法》《网络安全法》《反不正当竞争法》及 GitHub 相关服务条款与适用法律，采取下架投诉、证据保全、追究民事赔偿或向监管与司法机关举报等一切法律措施的权利。
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button
+          id="closeSettingsFooterBtn"
+          type="button"
+          data-i18n="closeBtn"
+          class="px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-liturgy-burgundy hover:bg-liturgy-crimson text-liturgy-ivory border border-liturgy-gold/60 transition-colors cursor-pointer"
+        >
+          我已了解并关闭
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed left-1/2 bottom-6 -translate-x-1/2 translate-y-3 opacity-0 pointer-events-none z-50 px-4 py-2.5 rounded-2xl bg-liturgy-burgundy text-liturgy-ivory border border-liturgy-gold text-xs sm:text-sm font-semibold shadow-xl transition-all duration-200"
+  ></div>
+
+  <script>
+    (function () {
+      const rootEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const modalThemeBtn = document.getElementById('modalThemeBtn');
+      const savedTheme = localStorage.getItem('nadameaus-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        rootEl.classList.add('dark');
+      } else {
+        rootEl.classList.remove('dark');
+      }
+
+      function toggleTheme() {
+        const isDark = rootEl.classList.toggle('dark');
+        localStorage.setItem('nadameaus-theme', isDark ? 'dark' : 'light');
+      }
+
+      themeToggle.addEventListener('click', toggleTheme);
+      modalThemeBtn.addEventListener('click', toggleTheme);
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2400);
+      }
+
+      const i18nData = {
+        zh: {
+          htmlLang: 'zh-CN',
+          pageTitle: '那达慕斯 · 自我介绍 | 颂礼祝祭与风露手札',
+          navAbout: '关于我',
+          navRituals: '祝祭律动',
+          navNotes: '手札逸闻',
+          navContact: '投递书信',
+          navWrite: '写信给我',
+          settingsBtn: '设置',
+          heroBadge: '颂礼祝祭 · 猫耳礼帽 · 爱凑热闹的解惑者',
+          heroHtml: `你好，我是 <span class="text-liturgy-burgundy dark:text-liturgy-goldlight underline decoration-liturgy-gold/60 decoration-2 underline-offset-8">那达慕斯</span>`,
+          heroQuote: '“以颂礼之词轻启晨光，再趁着微风溜进热闹与故事里。”',
+          heroDesc: '酒红披风、象牙白衬衣与鎏金纹章勾勒出祝祭司仪的温和仪态，粉发与猫耳礼帽下却藏着一颗俏皮灵动的心。既能庄重吟咏、稳妥解惑，也喜欢在人声鼎沸处听风看戏，把平淡日子谱成轻快的曲调。',
+          tag1: '✦ 酒红鎏金 · 颂礼仪态',
+          tag2: '✦ 雾雨轻护 · 灵动跳跃',
+          tag3: '✦ 爱凑热闹 · 乐于解惑',
+          ctaExplore: '探索祝祭日常',
+          copyMailBtn: '复制邮箱：dahminou@nadameaus.vip',
+          ribbonTag: '❖ 颂礼祝祭',
+          statusBadge: '在场 · 聆听中',
+          cardName: '那达慕斯',
+          cardSub: '助祭般的从容礼数，加上随时准备凑热闹的好奇心',
+          blessingLabel: '✦ 今日祝祭签语',
+          nextBlessingBtn: '换一句',
+          blessings: [
+            '“颂词不必总是庄严，有时一句轻巧的问候，就能点亮整座庭院。”',
+            '“粉发微扬、尾尖轻晃，带着好心情出发，连风都会变得格外顺耳。”',
+            '“遇到难解的结时别急着叹气，换个角度瞧瞧，答案就在光影交错处。”',
+            '“愿你既有披风般的从容底气，也有听见趣事就微笑的鲜活。”'
+          ],
+          aboutTitle: '礼赞之外，还有风与好奇',
+          aboutDesc: '像披着酒红丝带与鎏金徽章的少年祝祭者，既有认真倾听的分寸，也有看见新鲜事就忍不住凑近的鲜活劲头。',
+          aboutC1Title: '祝祭般的分寸',
+          aboutC1Desc: '做事讲究秩序、美感与清晰表达。无论是整理思路、撰写内容还是回应他人，都力求温柔得体、让人感到安心。',
+          aboutC2Title: '顺手解惑的灵巧',
+          aboutC2Desc: '面对绕弯子的难题或卡住的节点，喜欢抽丝剥茧、换个角度切入，用轻快而不费力的思路帮人理清头绪。',
+          aboutC3Title: '爱凑热闹的欢喜',
+          aboutC3Desc: '不喜欢死气沉沉的角落，哪里有故事、灵感或笑声，总想靠过去听一耳朵、聊上几句，让气氛变得生动起来。',
+          ritualsTitle: '祝祭与风的律动',
+          ritualsSub: '像翻开一册烫金手札，既有庄重段落，也有轻盈批注。',
+          r1Title: '轻吟开场 · 温和破冰',
+          r1Desc: '用礼貌与真诚拉开序幕，让初次相识或陌生话题都能自然展开，不生硬、不拘谨。',
+          r2Title: '雾中寻光 · 妙手解惑',
+          r2Desc: '在细节里捕捉线索，把看似缠绕的问题拆成清晰步骤，让灵感与答案顺着微风浮现。',
+          r3Title: '结伴同行 · 笑语相随',
+          r3Desc: '把创作与交流当作一场共同参与的庆典，愿意倾听你的故事，也乐意一起把好点子变成现实。',
+          notesTitle: '祝祭台旁的手札',
+          tabGreeting: '初见祝词',
+          tabCuriosity: '热闹趣闻',
+          tabLetters: '书信往来',
+          notes: {
+            greeting: `
+              <p class="font-serif text-lg font-semibold text-liturgy-deepred dark:text-liturgy-goldlight">很高兴在酒红丝带与微风拂过的时刻与你相遇。</p>
+              <p>我是<strong>那达慕斯</strong>。无论你是来聊创作灵感、分享旅途中的小插曲，还是想找个人说说心里话，我都带着祝祭般的诚意与好奇心认真倾听。</p>
+            `,
+            curiosity: `
+              <p class="font-serif text-lg font-semibold text-liturgy-deepred dark:text-liturgy-goldlight">哪里有热闹与好故事，哪里就有我好奇的目光。</p>
+              <p>一句俏皮的调侃、一段奇妙的设定，或是谁刚想出来的灵感火花，都能让我驻足半晌。若能顺手帮上忙、替人解开一点困惑，就更开心了。</p>
+            `,
+            letters: `
+              <p class="font-serif text-lg font-semibold text-liturgy-deepred dark:text-liturgy-goldlight">欢迎投递一封信，与我展开从容的对话。</p>
+              <p>我的联系邮箱是 <strong class="font-mono text-liturgy-burgundy dark:text-liturgy-mint">dahminou@nadameaus.vip</strong>。无论是简短问候还是详细交流，我都会仔细阅读并尽快回复。</p>
+            `
+          },
+          contactTitle: '寄一封信给那达慕斯',
+          contactDesc: '无论是合作邀约、创意探讨还是随笔问候，都欢迎投递到我的信箱，或在这里拟好草稿后一键发出。',
+          mailLabel: '专属联络信箱',
+          copyShortBtn: '复制',
+          mailTip1: '写明主题与你的想法，我会更快梳理并回应你的来信。',
+          mailTip2: '日常交流、故事分享、设计/内容协作均欢迎。',
+          labelName: '你的称呼',
+          placeholderName: '例如：旅人 / 某位听众',
+          labelEmail: '你的回信邮箱（选填）',
+          labelMsg: '信件内容',
+          placeholderMsg: '写下你想对那达慕斯说的话、交流的主题或合作细节……',
+          sendMailBtn: '打开邮件客户端发送',
+          copyDraftBtn: '复制信件草稿',
+          footerName: '那达慕斯',
+          footerBless: '愿颂歌与微风伴你一路顺遂',
+          modalHeading: '设置 · 关于',
+          modalQuickPref: '快捷偏好设置',
+          modalThemeBtn: '切换明暗主题',
+          aboutSectionTitle: '关于与法律声明',
+          legal1Title: '1. 非注册 IP 声明与法律信息',
+          legal1Body: '明确声明：那达慕斯 / Nadâmeaus 不是一个注册 IP，不构成任何注册商标、已登记知识产权或官方商业品牌。本页面仅用于个人自我介绍、风格展示与交流联络；页面中涉及的游戏视觉风格、同人审美或创作灵感仅作表达参考，相关游戏作品及官方元素之知识产权归各自权利人所有。使用本页面信息或进行联络时，请遵守所在国家及地区的相关法律法规与网络规范；因不当使用或擅自曲解本页面内容所引发的法律责任与纠纷，均由行为人自行承担，本页面与创作者不承担超出法定范围的连带责任。',
+          legal2Title: '2. 法语翻译声明',
+          legal2Body: '本页面中的法语翻译完全由 Google 生成，未经人工精简、润色或母语审校，可能存在语义偏差、表达不够简练或错漏。若涉及正式沟通、严肃事务或精确表达，请以中文原文或联络邮箱 dahminou@nadameaus.vip 确认核对，切勿将机器生成的法语译文视为经过权威校定的正式文本。',
+          legal3Title: '3. GitHub 前端文件与源码辅助声明及法律信息',
+          legal3Body: '本页面为 GitHub 前端文件（由 雾杆Throten 维护与发布）。任何协助、教唆、提供工具或以任何方式辅助他人篡改、劫持、仿冒、恶意注入、抓取滥用或破坏本前端源码与托管服务的行为，必究！创作者及权利方保留依据《著作权法》《网络安全法》《反不正当竞争法》及 GitHub 相关服务条款与适用法律，采取下架投诉、证据保全、追究民事赔偿或向监管与司法机关举报等一切法律措施的权利。',
+          closeBtn: '我已了解并关闭',
+          copiedToast: (val) => `已复制：${val}`,
+          draftCopiedToast: '已复制信件草稿',
+          emptyMsgToast: '先写下几句想说的话吧',
+          openingMailToast: '正在唤起邮件客户端……',
+          draftRecipient: (mail) => `收件人：那达慕斯 <${mail}>`,
+          draftSender: (name) => `发件人：${name}`,
+          draftReply: (email) => `回信邮箱：${email}`,
+          draftDefaultBody: '你好，那达慕斯！想和你交流一下……',
+          mailSubject: (name) => `致那达慕斯的信 — 来自${name || '访客'}`
+        },
+        fr: {
+          htmlLang: 'fr',
+          pageTitle: 'Nadâmeaus · Présentation | Hymne, Ruban Pourpre & Brume',
+          navAbout: 'À propos',
+          navRituals: 'Rituel & Rythme',
+          navNotes: 'Carnets',
+          navContact: 'Correspondance',
+          navWrite: 'M’écrire',
+          settingsBtn: 'Paramètres',
+          heroBadge: 'Hymne & Ruban · Chapeau à Oreilles · Curieux & Serviable',
+          heroHtml: `Bonjour, je suis <span class="text-liturgy-burgundy dark:text-liturgy-goldlight underline decoration-liturgy-gold/60 decoration-2 underline-offset-8">Nadâmeaus</span>`,
+          heroQuote: '« J’ouvre l’aube d’un chant doux, puis je file au gré du vent vers les récits animés. »',
+          heroDesc: 'Cape bordeaux, chemise ivoire et ornements dorés dessinent l’allure paisible d’un célébrant, tandis que les cheveux roses et le chapeau à oreilles cachent un esprit vif et espiègle. Sérieux quand il faut guider et éclaircir, curieux dès qu’une histoire s’anime.',
+          tag1: '✦ Bordeaux & Or · Élégance',
+          tag2: '✦ Brume & Élan · Agilité',
+          tag3: '✦ Esprit Curieux · À l’écoute',
+          ctaExplore: 'Découvrir le rythme',
+          copyMailBtn: 'Copier : dahminou@nadameaus.vip',
+          ribbonTag: '❖ Hymne & Rituel',
+          statusBadge: 'Présent · À l’écoute',
+          cardName: 'Nadâmeaus',
+          cardSub: 'La courtoisie d’un assistant de rite, et la curiosité prête à s’animer',
+          blessingLabel: '✦ Mot du Jour',
+          nextBlessingBtn: 'Suivant',
+          blessings: [
+            '« Un chant n’a pas toujours besoin d’être solennel : un mot léger suffit parfois à éclairer la cour. »',
+            '« Mèches roses au vent et pas alerte : quand l’humeur est claire, même la brise semble sourire. »',
+            '« Devant un nœud serré, inutile de soupirer : changez d’angle, la clarté surgit souvent au détour de l’ombre. »',
+            '« Puisse votre journée mêler l’assurance d’un manteau d’or à la joie d’une belle découverte. »'
+          ],
+          aboutTitle: 'Au-delà du chant, le vent et la curiosité',
+          aboutDesc: 'Comme un jeune officiant paré de pourpre et d’or, j’aime allier écoute attentive et goût vif pour les trouvailles du quotidien.',
+          aboutC1Title: 'Justesse & Cérémonial',
+          aboutC1Desc: 'Attentif à l’ordre, à la forme et à la clarté. Qu’il s’agisse d’écrire, d’organiser ou de répondre, j’aime garder un ton serein.',
+          aboutC2Title: 'Éclaircir avec adresse',
+          aboutC2Desc: 'Face à une impasse ou une question détournée, j’aime démêler les fils en douceur pour faire émerger une piste simple.',
+          aboutC3Title: 'Joie de partager l’instant',
+          aboutC3Desc: 'J’aime les lieux vivants, les histoires qui circulent et les idées qui fusent — toujours partant pour écouter et donner un coup de main.',
+          ritualsTitle: 'Rythme de Cérémonie & Brise',
+          ritualsSub: 'Comme un carnet doré : des pages posées et des notes pleines d’élan.',
+          r1Title: 'Prélude Doux · Accueil naturel',
+          r1Desc: 'Ouvrir l’échange avec courtoisie et simplicité afin que chacun se sente à l’aise dès les premiers mots.',
+          r2Title: 'Lueur dans la Brume · Réponses claires',
+          r2Desc: 'Repérer les détails essentiels et transformer un sujet complexe en étapes limpides.',
+          r3Title: 'Écho Partagé · Rires & Récits',
+          r3Desc: 'Vivre la création et la discussion comme une fête commune, attentive à vos histoires et prête à faire grandir vos idées.',
+          notesTitle: 'Notes près de l’Autel',
+          tabGreeting: 'Accueil',
+          tabCuriosity: 'Échos Animés',
+          tabLetters: 'Courrier',
+          notes: {
+            greeting: `
+              <p class="font-serif text-lg font-semibold text-liturgy-deepred dark:text-liturgy-goldlight">Ravi de croiser votre route entre ruban pourpre et brise légère.</p>
+              <p>Je suis <strong>Nadâmeaus</strong>. Que vous veniez partager une idée, un souvenir de voyage ou simplement discuter, je vous écoute avec attention et curiosité.</p>
+            `,
+            curiosity: `
+              <p class="font-serif text-lg font-semibold text-liturgy-deepred dark:text-liturgy-goldlight">Là où s’animent les récits et les trouvailles, mon regard s’arrête volontiers.</p>
+              <p>Une réplique malicieuse, une idée inattendue ou une petite énigme animent vite la journée — et aider à y voir plus clair rend l’instant encore plus doux.</p>
+            `,
+            letters: `
+              <p class="font-serif text-lg font-semibold text-liturgy-deepred dark:text-liturgy-goldlight">N’hésitez pas à m’écrire pour un échange posé.</p>
+              <p>Mon adresse est <strong class="font-mono text-liturgy-burgundy dark:text-liturgy-mint">dahminou@nadameaus.vip</strong>. Qu’il s’agisse d’un bonjour ou d’un projet, je lirai votre message avec soin.</p>
+            `
+          },
+          contactTitle: 'Envoyer une Lettre à Nadâmeaus',
+          contactDesc: 'Pour une collaboration, un échange d’idées ou un mot amical, écrivez directement à mon adresse ou préparez votre brouillon ci-dessous.',
+          mailLabel: 'Adresse de Contact',
+          copyShortBtn: 'Copier',
+          mailTip1: 'Précisez l’objet et votre idée afin que je puisse vous répondre clairement.',
+          mailTip2: 'Discussions, récits et collaborations créatives sont les bienvenus.',
+          labelName: 'Votre nom ou pseudo',
+          placeholderName: 'Ex. : Voyageur / Auditeur',
+          labelEmail: 'Votre adresse de réponse (facultatif)',
+          labelMsg: 'Votre message',
+          placeholderMsg: 'Écrivez ce que vous souhaitez partager avec Nadâmeaus…',
+          sendMailBtn: 'Ouvrir la messagerie',
+          copyDraftBtn: 'Copier le brouillon',
+          footerName: 'Nadâmeaus',
+          footerBless: 'Que le chant et la brise vous accompagnent',
+          modalHeading: 'Paramètres · À propos',
+          modalQuickPref: 'Préférences rapides',
+          modalThemeBtn: 'Clair / Sombre',
+          aboutSectionTitle: 'À propos et mentions légales',
+          legal1Title: '1. Mention de non-enregistrement de PI et informations légales',
+          legal1Body: 'Il est expressément précisé que 那达慕斯 / Nadâmeaus n’est pas une propriété intellectuelle enregistrée et ne constitue ni une marque déposée ni une marque commerciale officielle. Cette page sert uniquement à la présentation personnelle, à l’affichage d’un style et à la prise de contact ; les références esthétiques ou d’inspiration liées à un jeu ou à des créations de fans sont purement illustratives, les droits d’auteur et éléments officiels appartenant à leurs titulaires respectifs. L’utilisateur doit respecter les lois et règles applicables ; toute responsabilité juridique liée à un usage abusif ou à une interprétation détournée incombe à son auteur.',
+          legal2Title: '2. Mention relative à la traduction française',
+          legal2Body: 'La traduction française de cette page a été entièrement générée par Google, sans synthèse, révision éditoriale ni validation linguistique humaine ; des imprécisions, formulations maladroites, omissions ou erreurs peuvent donc subsister. Pour toute communication formelle ou question précise, veuillez vous référer au texte chinois original ou écrire à dahminou@nadameaus.vip ; cette traduction automatique ne saurait faire foi comme texte officiel.',
+          legal3Title: '3. Fichiers front-end GitHub, assistance au code source et mentions légales',
+          legal3Body: 'Cette page est un fichier front-end hébergé sur GitHub (maintenu et publié par 雾杆Throten). Toute aide, incitation, fourniture de moyens ou assistance de quelque nature que ce soit visant à altérer, détourner, usurper, injecter du code malveillant, racler abusivement ou compromettre le code source front-end et l’hébergement fera l’objet de poursuites ! Les ayants droit se réservent tous recours juridiques, signalements, actions civiles ou saisines des autorités compétentes en vertu des lois applicables et des conditions d’utilisation de GitHub.',
+          closeBtn: 'Compris et fermer',
+          copiedToast: (val) => `Copié : ${val}`,
+          draftCopiedToast: 'Brouillon copié',
+          emptyMsgToast: 'Écrivez d’abord quelques mots',
+          openingMailToast: 'Ouverture de la messagerie…',
+          draftRecipient: (mail) => `Destinataire : Nadâmeaus <${mail}>`,
+          draftSender: (name) => `Expéditeur : ${name}`,
+          draftReply: (email) => `Réponse à : ${email}`,
+          draftDefaultBody: 'Bonjour Nadâmeaus, j’aimerais échanger avec vous…',
+          mailSubject: (name) => `Message pour Nadâmeaus — de ${name || 'Visiteur'}`
+        }
+      };
+
+      let currentLang = localStorage.getItem('nadameaus-lang') === 'fr' ? 'fr' : 'zh';
+      let blessingIndex = 0;
+      let activeTabKey = 'greeting';
+
+      const blessingQuote = document.getElementById('blessingQuote');
+      const nextBlessingBtn = document.getElementById('nextBlessingBtn');
+      const noteTabs = document.querySelectorAll('.note-tab');
+      const noteContent = document.getElementById('noteContent');
+      const langToggle = document.getElementById('langToggle');
+      const modalLangBtn = document.getElementById('modalLangBtn');
+
+      async function copyToClipboard(text, successMsg) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            showToast(successMsg);
+            return;
+          }
+        } catch (_) {}
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          showToast(successMsg);
+        } catch (_) {
+          showToast(currentLang === 'fr' ? 'Échec de la copie : ' + text : '复制失败，请手动复制：' + text);
+        }
+      }
+
+      function styleNoteTabs(selectedTab) {
+        noteTabs.forEach((t) => {
+          const active = t === selectedTab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.className = active
+            ? 'note-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-liturgy-burgundy text-liturgy-ivory border border-liturgy-gold/60 transition-all cursor-pointer'
+            : 'note-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-liturgy-parchment dark:bg-liturgy-night text-liturgy-deepred dark:text-liturgy-ivory/80 hover:border-liturgy-burgundy border border-transparent transition-all cursor-pointer';
+        });
+      }
+
+      function applyLanguage(lang, animateBlessing = false) {
+        currentLang = lang;
+        localStorage.setItem('nadameaus-lang', lang);
+        const dict = i18nData[lang];
+
+        document.documentElement.lang = dict.htmlLang;
+        document.title = dict.pageTitle;
+        const switchLabel = lang === 'fr' ? '中 / FR' : 'FR / 中';
+        langToggle.textContent = switchLabel;
+        modalLangBtn.textContent = switchLabel;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (typeof dict[key] === 'string') {
+            el.textContent = dict[key];
+          }
+        });
+
+        const heroTitleEl = document.getElementById('heroTitle');
+        if (heroTitleEl) {
+          heroTitleEl.innerHTML = dict.heroHtml;
+        }
+
+        document.getElementById('senderName').placeholder = dict.placeholderName;
+        document.getElementById('messageBody').placeholder = dict.placeholderMsg;
+
+        const nextText = dict.blessings[blessingIndex % dict.blessings.length];
+        if (animateBlessing) {
+          blessingQuote.style.opacity = '0';
+          setTimeout(() => {
+            blessingQuote.textContent = nextText;
+            blessingQuote.style.opacity = '1';
+          }, 140);
+        } else {
+          blessingQuote.textContent = nextText;
+        }
+
+        noteContent.innerHTML = dict.notes[activeTabKey] || dict.notes.greeting;
+      }
+
+      function handleLangToggle() {
+        applyLanguage(currentLang === 'zh' ? 'fr' : 'zh', false);
+        showToast(currentLang === 'fr' ? 'Passé au français · Nadâmeaus' : '已切换至中文 · 那达慕斯');
+      }
+
+      langToggle.addEventListener('click', handleLangToggle);
+      modalLangBtn.addEventListener('click', handleLangToggle);
+
+      // 设置弹窗交互
+      const settingsModal = document.getElementById('settingsModal');
+      const settingsToggle = document.getElementById('settingsToggle');
+      const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+      const closeSettingsFooterBtn = document.getElementById('closeSettingsFooterBtn');
+
+      function openSettings() {
+        settingsModal.classList.remove('hidden');
+        settingsModal.classList.add('flex');
+      }
+
+      function closeSettings() {
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+      }
+
+      settingsToggle.addEventListener('click', openSettings);
+      closeSettingsBtn.addEventListener('click', closeSettings);
+      closeSettingsFooterBtn.addEventListener('click', closeSettings);
+      settingsModal.addEventListener('click', (e) => {
+        if (e.target === settingsModal) {
+          closeSettings();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !settingsModal.classList.contains('hidden')) {
+          closeSettings();
+        }
+      });
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-copy');
+          copyToClipboard(val, i18nData[currentLang].copiedToast(val));
+        });
+      });
+
+      nextBlessingBtn.addEventListener('click', () => {
+        const list = i18nData[currentLang].blessings;
+        blessingIndex = (blessingIndex + 1) % list.length;
+        applyLanguage(currentLang, true);
+      });
+
+      noteTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeTabKey = tab.getAttribute('data-tab') || 'greeting';
+          styleNoteTabs(tab);
+          noteContent.innerHTML = i18nData[currentLang].notes[activeTabKey] || i18nData[currentLang].notes.greeting;
+        });
+      });
+
+      const contactForm = document.getElementById('contactForm');
+      const copyDraftBtn = document.getElementById('copyDraftBtn');
+
+      function buildDraftText() {
+        const dict = i18nData[currentLang];
+        const name = document.getElementById('senderName').value.trim();
+        const email = document.getElementById('senderEmail').value.trim();
+        const body = document.getElementById('messageBody').value.trim();
+        const lines = [
+          dict.draftRecipient('dahminou@nadameaus.vip'),
+          name ? dict.draftSender(name) : '',
+          email ? dict.draftReply(email) : '',
+          '',
+          body || dict.draftDefaultBody
+        ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === ''));
+        return lines.join('\n');
+      }
+
+      copyDraftBtn.addEventListener('click', () => {
+        copyToClipboard(buildDraftText(), i18nData[currentLang].draftCopiedToast);
+      });
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const dict = i18nData[currentLang];
+        const name = document.getElementById('senderName').value.trim();
+        const body = document.getElementById('messageBody').value.trim();
+        if (!body) {
+          showToast(dict.emptyMsgToast);
+          document.getElementById('messageBody').focus();
+          return;
+        }
+        const subject = encodeURIComponent(dict.mailSubject(name));
+        const mailBody = encodeURIComponent(buildDraftText());
+        window.location.href = `mailto:dahminou@nadameaus.vip?subject=${subject}&body=${mailBody}`;
+        showToast(dict.openingMailToast);
+      });
+
+      applyLanguage(currentLang, false);
+    })();
+  </script>
+</body>
+</html>
+```
