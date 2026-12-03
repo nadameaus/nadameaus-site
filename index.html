@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>那达慕斯 · 自我介绍 | 颂礼祝祭与风露手札</title>
+  <title>那达慕斯 · 自我介绍 | 那达慕园与流星之誓</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -128,7 +128,7 @@
   <header class="sticky top-0 z-40 border-b border-liturgy-gold/35 bg-liturgy-ivory/88 dark:bg-liturgy-night/88 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <a href="#top" class="flex items-center gap-3 group focus:outline-none">
-        <!-- 猫耳礼帽与红宝石颂徽 -->
+        <!-- 颂徽 -->
         <span class="relative w-10 h-10 rounded-2xl flex items-center justify-center bg-liturgy-burgundy text-liturgy-ivory border border-liturgy-gold shadow-sm group-hover:bg-liturgy-crimson transition-colors">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
             <path d="M5 9L7 4L10 7.5" stroke="#ebd098" />
@@ -149,7 +149,7 @@
 
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-liturgy-deepred/80 dark:text-liturgy-ivory/80">
         <a href="#about" class="hover:text-liturgy-burgundy dark:hover:text-liturgy-goldlight transition-colors" data-i18n="navAbout">关于我</a>
-        <a href="#rituals" class="hover:text-liturgy-burgundy dark:hover:text-liturgy-goldlight transition-colors" data-i18n="navRituals">祝祭律动</a>
+        <a href="#projects" class="hover:text-liturgy-burgundy dark:hover:text-liturgy-goldlight transition-colors" data-i18n="navProjects">项目栏目</a>
         <a href="#notes" class="hover:text-liturgy-burgundy dark:hover:text-liturgy-goldlight transition-colors" data-i18n="navNotes">手札逸闻</a>
         <a href="#contact" class="hover:text-liturgy-burgundy dark:hover:text-liturgy-goldlight transition-colors" data-i18n="navContact">投递书信</a>
       </nav>
@@ -207,7 +207,7 @@
   </header>
 
   <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- 首屏：颂礼竖幅铭牌 + 粉发猫耳礼帽徽记 -->
+    <!-- 首屏：颂礼竖幅铭牌 + 签语卡（已撤下自生成假图片） -->
     <section class="pt-10 pb-16 lg:pt-16 lg:pb-24 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
       <!-- 左侧文案区 -->
       <div class="lg:col-span-7 space-y-6">
@@ -237,7 +237,7 @@
             ✦ 酒红鎏金 · 颂礼仪态
           </span>
           <span data-i18n="tag2" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-liturgy-mint/35 dark:bg-liturgy-mintdeep/35 text-liturgy-deepred dark:text-liturgy-mint border border-liturgy-mintdeep/35">
-            ✦ 雾雨轻护 · 灵动跳跃
+            ✦ 雾雨轻护 · 跳脱灵通
           </span>
           <span data-i18n="tag3" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white/80 dark:bg-liturgy-plum/80 text-liturgy-deepred dark:text-liturgy-ivory border border-liturgy-gold/40">
             ✦ 爱凑热闹 · 乐于解惑
@@ -247,11 +247,11 @@
         <!-- 行动按钮 -->
         <div class="flex flex-wrap items-center gap-3.5 pt-2">
           <a
-            href="#rituals"
+            href="#projects"
             data-i18n="ctaExplore"
             class="px-6 py-3 rounded-2xl text-sm font-semibold bg-liturgy-burgundy hover:bg-liturgy-crimson text-liturgy-ivory border border-liturgy-gold shadow-sm transition-all"
           >
-            探索祝祭日常
+            探索项目栏目
           </a>
           <button
             type="button"
@@ -267,7 +267,7 @@
         </div>
       </div>
 
-      <!-- 右侧：圣颂立绘框 + 粉发猫耳礼帽徽章 + 签语 -->
+      <!-- 右侧：圣颂铭牌卡片 + 签语（纯文字与纹饰拱门，无生成人物画像） -->
       <div class="lg:col-span-5">
         <div class="halftone-card offset-border-mint rounded-[2rem] p-5 sm:p-7 bg-liturgy-ivory/95 dark:bg-liturgy-plum/95 border-2 border-liturgy-burgundy/80 dark:border-liturgy-gold/70 animate-float-gentle">
           <div class="flex items-center justify-between gap-2 mb-5">
@@ -276,41 +276,27 @@
               <span>颂礼祝祭</span>
             </span>
             <span data-i18n="statusBadge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-liturgy-mint/35 text-liturgy-deepred dark:text-liturgy-mint border border-liturgy-mintdeep/30">
-              在场 · 聆听中
+              前端Beta v1.2
             </span>
           </div>
 
-          <!-- 拱门圣颂徽章插画 -->
-          <div class="arch-top pt-6 pb-5 px-4 bg-gradient-to-b from-liturgy-mint/35 via-white/80 to-liturgy-parchment/90 dark:from-liturgy-crimson/35 dark:via-liturgy-night/80 dark:to-liturgy-plum border border-liturgy-gold/50 text-center relative">
-            <svg class="w-5 h-5 text-liturgy-gold absolute top-5 left-5 animate-sparkle-pulse" viewBox="0 0 24 24" fill="currentColor">
+          <!-- 拱门圣颂铭牌 -->
+          <div class="arch-top pt-8 pb-6 px-5 bg-gradient-to-b from-liturgy-mint/35 via-white/80 to-liturgy-parchment/90 dark:from-liturgy-crimson/35 dark:via-liturgy-night/80 dark:to-liturgy-plum border border-liturgy-gold/50 text-center relative">
+            <svg class="w-4 h-4 text-liturgy-gold absolute top-6 left-6 animate-sparkle-pulse" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z" />
             </svg>
-            <svg class="w-5 h-5 text-liturgy-gold absolute top-5 right-5 animate-sparkle-pulse" viewBox="0 0 24 24" fill="currentColor">
+            <svg class="w-4 h-4 text-liturgy-gold absolute top-6 right-6 animate-sparkle-pulse" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z" />
             </svg>
 
-            <div class="mx-auto w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center">
-              <svg class="w-full h-full" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="70" cy="74" r="54" stroke="#cfa253" stroke-width="1.5" stroke-dasharray="3 5" />
-                <circle cx="70" cy="74" r="46" fill="#f9f3ea" fill-opacity="0.75" stroke="#7c1d2b" stroke-width="2" />
-                <path d="M36 52L42 29L58 43" fill="#2b2129" stroke="#cfa253" stroke-width="2.2" stroke-linejoin="round" />
-                <path d="M104 52L98 29L82 43" fill="#2b2129" stroke="#cfa253" stroke-width="2.2" stroke-linejoin="round" />
-                <path d="M34 62C34 43 50 34 70 34C90 34 106 43 106 62" fill="#f9f3ea" stroke="#7c1d2b" stroke-width="2.5" />
-                <path d="M56 38L63 29L70 36L77 29L84 38" stroke="#cfa253" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="70" cy="35" r="3" fill="#9e2a3b" />
-                <path d="M40 72C38 56 50 46 70 46C90 46 102 56 100 72C97 66 91 64 87 68C83 61 76 60 70 65C64 60 57 61 53 68C49 64 43 66 40 72Z" fill="#f4b6c2" stroke="#4c1019" stroke-width="2" stroke-linejoin="round" />
-                <circle cx="57" cy="78" r="3.4" fill="#4c1019" />
-                <circle cx="83" cy="78" r="3.4" fill="#4c1019" />
-                <path d="M64 88C67 92 73 92 76 88" stroke="#7c1d2b" stroke-width="2.2" stroke-linecap="round" />
-                <path d="M54 104L70 112L86 104L70 122Z" fill="#7c1d2b" stroke="#cfa253" stroke-width="1.8" stroke-linejoin="round" />
-              </svg>
+            <div class="font-display text-[11px] tracking-[0.28em] uppercase text-liturgy-burgundy dark:text-liturgy-goldlight">
+              NADÂMEAUS
             </div>
-
-            <h2 data-i18n="cardName" class="font-serif text-2xl font-bold text-liturgy-deepred dark:text-liturgy-ivory mt-1">
+            <h2 data-i18n="cardName" class="font-serif text-3xl font-bold text-liturgy-deepred dark:text-liturgy-ivory mt-2">
               那达慕斯
             </h2>
-            <p data-i18n="cardSub" class="text-xs sm:text-sm text-liturgy-deepred/75 dark:text-liturgy-ivory/75 mt-1 px-2">
-              助祭般的从容礼数，加上随时准备凑热闹的好奇心
+            <p data-i18n="cardSub" class="text-xs sm:text-sm text-liturgy-deepred/75 dark:text-liturgy-ivory/75 mt-2 px-2 leading-relaxed">
+              永稳永妥的从容姿态，随时准备凑热闹！
             </p>
           </div>
 
@@ -346,10 +332,10 @@
       <div class="max-w-2xl mb-10">
         <span class="font-display text-xs tracking-[0.22em] uppercase text-liturgy-burgundy dark:text-liturgy-goldlight">About Me</span>
         <h2 data-i18n="aboutTitle" class="font-serif text-3xl sm:text-4xl font-bold text-liturgy-deepred dark:text-liturgy-ivory mt-2">
-          礼赞之外，还有风与好奇
+          好奇的界限，谈吐的边度
         </h2>
         <p data-i18n="aboutDesc" class="text-liturgy-deepred/80 dark:text-liturgy-ivory/80 mt-3 text-sm sm:text-base">
-          像披着酒红丝带与鎏金徽章的少年祝祭者，既有认真倾听的分寸，也有看见新鲜事就忍不住凑近的鲜活劲头。
+          祭者，需既有认真倾听的分寸，也要有看见新鲜事就忍不住凑近的鲜活跳脱
         </p>
       </div>
 
@@ -360,7 +346,7 @@
           </div>
           <h3 data-i18n="aboutC1Title" class="font-serif text-xl font-bold text-liturgy-deepred dark:text-liturgy-ivory mb-2">祝祭般的分寸</h3>
           <p data-i18n="aboutC1Desc" class="text-sm text-liturgy-deepred/80 dark:text-liturgy-ivory/80 leading-relaxed">
-            做事讲究秩序、美感与清晰表达。无论是整理思路、撰写内容还是回应他人，都力求温柔得体、让人感到安心。
+            做事讲究原则、美感与清晰表达。无论是整理思路、还是繁琐社交，都会把小细节、微动作做好
           </p>
         </article>
 
@@ -380,7 +366,7 @@
           </div>
           <h3 data-i18n="aboutC3Title" class="font-serif text-xl font-bold text-liturgy-deepred dark:text-liturgy-ivory mb-2">爱凑热闹的欢喜</h3>
           <p data-i18n="aboutC3Desc" class="text-sm text-liturgy-deepred/80 dark:text-liturgy-ivory/80 leading-relaxed">
-            不喜欢死气沉沉的角落，哪里有故事、灵感或笑声，总想靠过去听一耳朵、聊上几句，让气氛变得生动起来。
+            不喜欢死气沉沉的角落，哪里有故事、灵感或笑声，总想靠过去听一听、聊上几句，让气氛变得生动起来（当然也能一不小心把话题聊死^O^||）
           </p>
         </article>
       </div>
@@ -388,44 +374,122 @@
 
     <div class="gold-rule"></div>
 
-    <!-- 祝祭律动：日常三幕 -->
-    <section id="rituals" class="py-16 lg:py-20">
+    <!-- 项目栏目：拆分为“那达慕园 (château de Nadâmeaus)”与“流星之誓 (NADSILFUR)” -->
+    <section id="projects" class="py-16 lg:py-20">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
-          <span class="font-display text-xs tracking-[0.22em] uppercase text-liturgy-burgundy dark:text-liturgy-goldlight">Ritual &amp; Breeze</span>
-          <h2 data-i18n="ritualsTitle" class="font-serif text-3xl sm:text-4xl font-bold text-liturgy-deepred dark:text-liturgy-ivory mt-2">
-            祝祭与风的律动
+          <span class="font-display text-xs tracking-[0.22em] uppercase text-liturgy-burgundy dark:text-liturgy-goldlight">Projects &amp; Archives</span>
+          <h2 data-i18n="projectsTitle" class="font-serif text-3xl sm:text-4xl font-bold text-liturgy-deepred dark:text-liturgy-ivory mt-2">
+            颂礼企划 · 项目栏目
           </h2>
         </div>
-        <p data-i18n="ritualsSub" class="text-sm text-liturgy-deepred/75 dark:text-liturgy-ivory/75">
-          像翻开一册烫金手札，既有庄重段落，也有轻盈批注。
+        <p data-i18n="projectsSub" class="text-sm text-liturgy-deepred/75 dark:text-liturgy-ivory/75">
+          将灵感、庭院与星辉凝结为两座独立篇章。
         </p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="rounded-2xl p-6 bg-gradient-to-b from-white/95 to-liturgy-parchment/80 dark:from-liturgy-plum/95 dark:to-liturgy-night border border-liturgy-gold/45">
-          <div class="text-xs font-display tracking-widest text-liturgy-burgundy dark:text-liturgy-goldlight mb-2">ACT I · HYMN</div>
-          <h3 data-i18n="r1Title" class="font-serif text-lg font-bold text-liturgy-deepred dark:text-liturgy-ivory mb-2">轻吟开场 · 温和破冰</h3>
-          <p data-i18n="r1Desc" class="text-sm text-liturgy-deepred/80 dark:text-liturgy-ivory/80 leading-relaxed">
-            用礼貌与真诚拉开序幕，让初次相识或陌生话题都能自然展开，不生硬、不拘谨。
-          </p>
-        </div>
+      <div class="grid md:grid-cols-2 gap-7">
+        <!-- 栏目一：那达慕园 · château de Nadâmeaus -->
+        <article class="halftone-card rounded-[1.75rem] p-7 sm:p-8 bg-gradient-to-b from-white/95 to-liturgy-parchment/85 dark:from-liturgy-plum/95 dark:to-liturgy-night border-2 border-liturgy-burgundy/40 dark:border-liturgy-gold/50 shadow-card-offset dark:shadow-card-offset-dark flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-liturgy-burgundy text-liturgy-ivory border border-liturgy-gold/70 text-xs font-display tracking-wider">
+                <span>PROJECT I</span>
+                <span>·</span>
+                <span>château de Nadâmeaus</span>
+              </span>
+              <span data-i18n="p1Badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-liturgy-mint/35 text-liturgy-deepred dark:text-liturgy-mint border border-liturgy-mintdeep/35">
+                主庭院企划
+              </span>
+            </div>
 
-        <div class="rounded-2xl p-6 bg-gradient-to-b from-white/95 to-liturgy-mint/20 dark:from-liturgy-plum/95 dark:to-liturgy-mintdeep/20 border border-liturgy-mintdeep/35">
-          <div class="text-xs font-display tracking-widest text-liturgy-mintdeep dark:text-liturgy-mint mb-2">ACT II · MIST</div>
-          <h3 data-i18n="r2Title" class="font-serif text-lg font-bold text-liturgy-deepred dark:text-liturgy-ivory mb-2">雾中寻光 · 妙手解惑</h3>
-          <p data-i18n="r2Desc" class="text-sm text-liturgy-deepred/80 dark:text-liturgy-ivory/80 leading-relaxed">
-            在细节里捕捉线索，把看似缠绕的问题拆成清晰步骤，让灵感与答案顺着微风浮现。
-          </p>
-        </div>
+            <div>
+              <h3 data-i18n="p1Title" class="font-serif text-2xl sm:text-3xl font-bold text-liturgy-deepred dark:text-liturgy-ivory">
+                那达慕园
+              </h3>
+              <p class="font-display text-sm sm:text-base italic tracking-wide text-liturgy-burgundy dark:text-liturgy-goldlight mt-1">
+                château de Nadâmeaus
+              </p>
+            </div>
 
-        <div class="rounded-2xl p-6 bg-gradient-to-b from-white/95 to-liturgy-crimson/10 dark:from-liturgy-plum/95 dark:to-liturgy-crimson/25 border border-liturgy-burgundy/35 dark:border-liturgy-gold/35">
-          <div class="text-xs font-display tracking-widest text-liturgy-crimson dark:text-liturgy-goldlight mb-2">ACT III · CHORUS</div>
-          <h3 data-i18n="r3Title" class="font-serif text-lg font-bold text-liturgy-deepred dark:text-liturgy-ivory mb-2">结伴同行 · 笑语相随</h3>
-          <p data-i18n="r3Desc" class="text-sm text-liturgy-deepred/80 dark:text-liturgy-ivory/80 leading-relaxed">
-            把创作与交流当作一场共同参与的庆典，愿意倾听你的故事，也乐意一起把好点子变成现实。
-          </p>
-        </div>
+            <div class="gold-rule"></div>
+
+            <p data-i18n="p1Desc" class="text-sm sm:text-[15px] text-liturgy-deepred/85 dark:text-liturgy-ivory/85 leading-relaxed">
+              承载颂礼仪态与日常风露的专属庄园。这里收录了那达慕斯的世界观设定、手札随笔、视觉美学编排与交互实验，如同一座随时敞开大门的酒红鎏金庭院，迎候每一位来访者驻足小憩。
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <div class="flex flex-wrap gap-2">
+              <span data-i18n="p1Tag1" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-liturgy-burgundy/10 dark:bg-liturgy-crimson/30 text-liturgy-burgundy dark:text-liturgy-goldlight border border-liturgy-burgundy/25">
+                ✦ 庄园设定与档案
+              </span>
+              <span data-i18n="p1Tag2" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/80 dark:bg-liturgy-night/80 text-liturgy-deepred dark:text-liturgy-ivory border border-liturgy-gold/40">
+                ✦ 美学与交互实验
+              </span>
+            </div>
+
+            <a
+              href="#notes"
+              data-i18n="p1Action"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-liturgy-burgundy hover:bg-liturgy-crimson text-liturgy-ivory border border-liturgy-gold/60 transition-colors"
+            >
+              <span>阅览手札</span>
+              <span>→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 栏目二：流星之誓 · NADSILFUR -->
+        <article class="halftone-card rounded-[1.75rem] p-7 sm:p-8 bg-gradient-to-b from-white/95 to-liturgy-mint/20 dark:from-liturgy-plum/95 dark:to-liturgy-mintdeep/25 border-2 border-liturgy-mintdeep/45 dark:border-liturgy-mint/50 shadow-card-offset dark:shadow-card-offset-dark flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-liturgy-deepred dark:bg-liturgy-night text-liturgy-mint border border-liturgy-mint/60 text-xs font-display tracking-widest">
+                <span>PROJECT II</span>
+                <span>·</span>
+                <span>NADSILFUR</span>
+              </span>
+              <span data-i18n="p2Badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-liturgy-burgundy/15 dark:bg-liturgy-gold/20 text-liturgy-burgundy dark:text-liturgy-goldlight border border-liturgy-gold/45">
+                星辉新章
+              </span>
+            </div>
+
+            <div>
+              <h3 data-i18n="p2Title" class="font-serif text-2xl sm:text-3xl font-bold text-liturgy-deepred dark:text-liturgy-ivory">
+                流星之誓
+              </h3>
+              <p class="font-display text-sm sm:text-base tracking-[0.2em] uppercase text-liturgy-mintdeep dark:text-liturgy-mint mt-1">
+                NADSILFUR
+              </p>
+            </div>
+
+            <div class="gold-rule"></div>
+
+            <p data-i18n="p2Desc" class="text-sm sm:text-[15px] text-liturgy-deepred/85 dark:text-liturgy-ivory/85 leading-relaxed">
+              以划破夜幕的流光为信标，凝结银辉与誓约的全新企划篇章。在「流星之誓（NADSILFUR）」中，轻盈的灵思与未知的远方交汇，记录那些转瞬即逝却值得铭记的约定与奇想。
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <div class="flex flex-wrap gap-2">
+              <span data-i18n="p2Tag1" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-liturgy-mint/30 dark:bg-liturgy-mintdeep/35 text-liturgy-deepred dark:text-liturgy-mint border border-liturgy-mintdeep/35">
+                ✦ 流星意象与叙事
+              </span>
+              <span data-i18n="p2Tag2" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/80 dark:bg-liturgy-night/80 text-liturgy-deepred dark:text-liturgy-ivory border border-liturgy-gold/40">
+                ✦ 银辉誓约企划
+              </span>
+            </div>
+
+            <a
+              href="#contact"
+              data-i18n="p2Action"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-liturgy-mintdeep hover:bg-liturgy-burgundy text-liturgy-ivory border border-liturgy-mint/60 transition-colors"
+            >
+              <span>共赴星约</span>
+              <span>→</span>
+            </a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -471,17 +535,17 @@
               data-i18n="tabLetters"
               class="note-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-liturgy-parchment dark:bg-liturgy-night text-liturgy-deepred dark:text-liturgy-ivory/80 hover:border-liturgy-burgundy border border-transparent transition-all cursor-pointer"
             >
-              书信往来
+              直接联系我?!
             </button>
           </div>
         </div>
 
         <div id="noteContent" class="pt-6 text-liturgy-deepred/90 dark:text-liturgy-ivory/90 space-y-3 text-sm sm:text-base leading-relaxed">
           <p class="font-serif text-lg font-semibold text-liturgy-deepred dark:text-liturgy-goldlight">
-            很高兴在酒红丝带与微风拂过的时刻与你相遇。
+            很高兴在微风拂过的时刻与你相遇！
           </p>
           <p>
-            我是<strong>那达慕斯</strong>。无论你是来聊创作灵感、分享旅途中的小插曲，还是想找个人说说心里话，我都带着祝祭般的诚意与好奇心认真倾听。
+            我是<strong>那达慕斯</strong>。无论你是来聊创作灵感、分享旅途中的小插曲，还是想找个人说说心里话，我都带着诚意与好奇心认真倾听。
           </p>
         </div>
       </div>
@@ -757,9 +821,9 @@
       const i18nData = {
         zh: {
           htmlLang: 'zh-CN',
-          pageTitle: '那达慕斯 · 自我介绍 | 颂礼祝祭与风露手札',
+          pageTitle: '那达慕斯 · 自我介绍 | 那达慕园与流星之誓',
           navAbout: '关于我',
-          navRituals: '祝祭律动',
+          navProjects: '项目栏目',
           navNotes: '手札逸闻',
           navContact: '投递书信',
           navWrite: '写信给我',
@@ -769,14 +833,14 @@
           heroQuote: '“以颂礼之词轻启晨光，再趁着微风溜进热闹与故事里。”',
           heroDesc: '酒红披风、象牙白衬衣与鎏金纹章勾勒出祝祭司仪的温和仪态，粉发与猫耳礼帽下却藏着一颗俏皮灵动的心。既能庄重吟咏、稳妥解惑，也喜欢在人声鼎沸处听风看戏，把平淡日子谱成轻快的曲调。',
           tag1: '✦ 酒红鎏金 · 颂礼仪态',
-          tag2: '✦ 雾雨轻护 · 灵动跳跃',
+          tag2: '✦ 雾雨轻护 · 灵动跳脱',
           tag3: '✦ 爱凑热闹 · 乐于解惑',
-          ctaExplore: '探索祝祭日常',
+          ctaExplore: '探索项目栏目',
           copyMailBtn: '复制邮箱：dahminou@nadameaus.vip',
           ribbonTag: '❖ 颂礼祝祭',
-          statusBadge: '在场 · 聆听中',
+          statusBadge: '前端Beta v1.2',
           cardName: '那达慕斯',
-          cardSub: '助祭般的从容礼数，加上随时准备凑热闹的好奇心',
+          cardSub: '永稳永妥的从容姿态，随时准备凑热闹！',
           blessingLabel: '✦ 今日祝祭签语',
           nextBlessingBtn: '换一句',
           blessings: [
@@ -785,26 +849,32 @@
             '“遇到难解的结时别急着叹气，换个角度瞧瞧，答案就在光影交错处。”',
             '“愿你既有披风般的从容底气，也有听见趣事就微笑的鲜活。”'
           ],
-          aboutTitle: '礼赞之外，还有风与好奇',
-          aboutDesc: '像披着酒红丝带与鎏金徽章的少年祝祭者，既有认真倾听的分寸，也有看见新鲜事就忍不住凑近的鲜活劲头。',
-          aboutC1Title: '祝祭般的分寸',
-          aboutC1Desc: '做事讲究秩序、美感与清晰表达。无论是整理思路、撰写内容还是回应他人，都力求温柔得体、让人感到安心。',
+          aboutTitle: '风:好奇的界限，谈吐的边度',
+          aboutDesc: '需既有认真倾听的分寸，也要有看见新鲜事就忍不住凑近的鲜活跳脱',
+          aboutC1Title: '风拂的分寸',
+          aboutC1Desc: '做事讲究秩序、美感与清晰表达。无论是整理思路、还是应对繁琐社交，都会把小细节做好，微动作做好，这是构筑完美的第一步',
           aboutC2Title: '顺手解惑的灵巧',
           aboutC2Desc: '面对绕弯子的难题或卡住的节点，喜欢抽丝剥茧、换个角度切入，用轻快而不费力的思路帮人理清头绪。',
-          aboutC3Title: '爱凑热闹的欢喜',
+          aboutC3Title: '心中风的律动，眼中星的灵逝',
           aboutC3Desc: '不喜欢死气沉沉的角落，哪里有故事、灵感或笑声，总想靠过去听一耳朵、聊上几句，让气氛变得生动起来。',
-          ritualsTitle: '祝祭与风的律动',
-          ritualsSub: '像翻开一册烫金手札，既有庄重段落，也有轻盈批注。',
-          r1Title: '轻吟开场 · 温和破冰',
-          r1Desc: '用礼貌与真诚拉开序幕，让初次相识或陌生话题都能自然展开，不生硬、不拘谨。',
-          r2Title: '雾中寻光 · 妙手解惑',
-          r2Desc: '在细节里捕捉线索，把看似缠绕的问题拆成清晰步骤，让灵感与答案顺着微风浮现。',
-          r3Title: '结伴同行 · 笑语相随',
-          r3Desc: '把创作与交流当作一场共同参与的庆典，愿意倾听你的故事，也乐意一起把好点子变成现实。',
+          projectsTitle: '颂礼企划 · 项目栏目',
+          projectsSub: '将灵感、庭院与星辉凝结为两座独立篇章。',
+          p1Badge: '主庭院企划',
+          p1Title: '那达慕园',
+          p1Desc: '承载颂礼仪态与日常风露的专属庄园。这里收录了那达慕斯的世界观设定、手札随笔、视觉美学编排与交互实验，如同一座随时敞开大门的酒红鎏金庭院，迎候每一位来访者驻足小憩。',
+          p1Tag1: '✦ 庄园设定与档案',
+          p1Tag2: '✦ 美学与交互实验',
+          p1Action: '阅览手札 →',
+          p2Badge: '星辉新章',
+          p2Title: '流星之誓',
+          p2Desc: '以划破夜幕的流光为信标，凝结银辉与誓约的全新企划篇章。在「流星之誓（NADSILFUR）」中，轻盈的灵思与未知的远方交汇，记录那些转瞬即逝却值得铭记的约定与奇想。',
+          p2Tag1: '✦ 流星意象与叙事',
+          p2Tag2: '✦ 银辉誓约企划',
+          p2Action: '共赴星约 →',
           notesTitle: '祝祭台旁的手札',
           tabGreeting: '初见祝词',
           tabCuriosity: '热闹趣闻',
-          tabLetters: '书信往来',
+          tabLetters: '直接联系我?!',
           notes: {
             greeting: `
               <p class="font-serif text-lg font-semibold text-liturgy-deepred dark:text-liturgy-goldlight">很高兴在酒红丝带与微风拂过的时刻与你相遇。</p>
@@ -829,7 +899,7 @@
           placeholderName: '例如：旅人 / 某位听众',
           labelEmail: '你的回信邮箱（选填）',
           labelMsg: '信件内容',
-          placeholderMsg: '写下你想对那达慕斯说的话、交流的主题或合作细节……',
+          placeholderMsg: '写下你想对我说的话、交流的主题或合作细节……',
           sendMailBtn: '打开邮件客户端发送',
           copyDraftBtn: '复制信件草稿',
           footerName: '那达慕斯',
@@ -852,14 +922,14 @@
           draftRecipient: (mail) => `收件人：那达慕斯 <${mail}>`,
           draftSender: (name) => `发件人：${name}`,
           draftReply: (email) => `回信邮箱：${email}`,
-          draftDefaultBody: '你好，那达慕斯！想和你交流一下……',
-          mailSubject: (name) => `致那达慕斯的信 — 来自${name || '访客'}`
+          draftDefaultBody: '你好，那达慕斯！',
+          mailSubject: (name) => `致那达慕斯的信 — 来自${name || '好奇的我'}`
         },
         fr: {
           htmlLang: 'fr',
-          pageTitle: 'Nadâmeaus · Présentation | Hymne, Ruban Pourpre & Brume',
+          pageTitle: 'Nadâmeaus · Présentation | château de Nadâmeaus & NADSILFUR',
           navAbout: 'À propos',
-          navRituals: 'Rituel & Rythme',
+          navProjects: 'Projets',
           navNotes: 'Carnets',
           navContact: 'Correspondance',
           navWrite: 'M’écrire',
@@ -871,10 +941,10 @@
           tag1: '✦ Bordeaux & Or · Élégance',
           tag2: '✦ Brume & Élan · Agilité',
           tag3: '✦ Esprit Curieux · À l’écoute',
-          ctaExplore: 'Découvrir le rythme',
+          ctaExplore: 'Découvrir les projets',
           copyMailBtn: 'Copier : dahminou@nadameaus.vip',
           ribbonTag: '❖ Hymne & Rituel',
-          statusBadge: 'Présent · À l’écoute',
+          statusBadge: 'Front-end Beta v1.2',
           cardName: 'Nadâmeaus',
           cardSub: 'La courtoisie d’un assistant de rite, et la curiosité prête à s’animer',
           blessingLabel: '✦ Mot du Jour',
@@ -893,14 +963,20 @@
           aboutC2Desc: 'Face à une impasse ou une question détournée, j’aime démêler les fils en douceur pour faire émerger une piste simple.',
           aboutC3Title: 'Joie de partager l’instant',
           aboutC3Desc: 'J’aime les lieux vivants, les histoires qui circulent et les idées qui fusent — toujours partant pour écouter et donner un coup de main.',
-          ritualsTitle: 'Rythme de Cérémonie & Brise',
-          ritualsSub: 'Comme un carnet doré : des pages posées et des notes pleines d’élan.',
-          r1Title: 'Prélude Doux · Accueil naturel',
-          r1Desc: 'Ouvrir l’échange avec courtoisie et simplicité afin que chacun se sente à l’aise dès les premiers mots.',
-          r2Title: 'Lueur dans la Brume · Réponses claires',
-          r2Desc: 'Repérer les détails essentiels et transformer un sujet complexe en étapes limpides.',
-          r3Title: 'Écho Partagé · Rires & Récits',
-          r3Desc: 'Vivre la création et la discussion comme une fête commune, attentive à vos histoires et prête à faire grandir vos idées.',
+          projectsTitle: 'Rubriques de Projets',
+          projectsSub: 'Deux chapitres dédiés entre domaine pourpre et éclat stellaire.',
+          p1Badge: 'Domaine Principal',
+          p1Title: '那达慕园',
+          p1Desc: 'Le domaine consacré aux rituels doux et aux notes quotidiennes. Il rassemble l’univers de Nadâmeaus, ses carnets, son esthétique pourpre et or ainsi que ses expérimentations visuelles, comme une cour toujours ouverte aux visiteurs.',
+          p1Tag1: '✦ Archives & Univers',
+          p1Tag2: '✦ Esthétique & Essais',
+          p1Action: 'Lire les carnets →',
+          p2Badge: 'Nouveau Chapitre',
+          p2Title: '流星之誓',
+          p2Desc: 'Guidé par l’éclat d’une étoile filante fendant la nuit, NADSILFUR unit lueur argentée et serment stellaire. Ce projet recueille les élans fugaces, les récits lointains et les promesses dignes d’être gardées en mémoire.',
+          p2Tag1: '✦ Récit & Étoile Filante',
+          p2Tag2: '✦ Serment d’Argent',
+          p2Action: 'Rejoindre le serment →',
           notesTitle: 'Notes près de l’Autel',
           tabGreeting: 'Accueil',
           tabCuriosity: 'Échos Animés',
@@ -1143,4 +1219,3 @@
   </script>
 </body>
 </html>
-```
