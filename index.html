@@ -27,8 +27,8 @@
               parchment: '#efe5d6',
               gold: '#cfa253',
               goldlight: '#ebd098',
-              mint: '#88d8cb',
-              mintdeep: '#2b7a78',
+              mint: '#ff9fd0',
+              mintdeep: '#c2397c',
               plum: '#241522',
               night: '#140b12',
             },
@@ -70,7 +70,7 @@
     .liturgy-backdrop {
       background-color: #f9f3ea;
       background-image:
-        radial-gradient(circle at 14% 12%, rgba(136, 216, 203, 0.22), transparent 36%),
+        radial-gradient(circle at 14% 12%, rgba(255, 111, 181, 0.22), transparent 36%),
         radial-gradient(circle at 86% 18%, rgba(158, 42, 59, 0.14), transparent 40%),
         radial-gradient(#7c1d2b 0.75px, transparent 0.75px);
       background-size: 100% 100%, 100% 100%, 14px 14px;
@@ -79,7 +79,7 @@
     .dark .liturgy-backdrop {
       background-color: #140b12;
       background-image:
-        radial-gradient(circle at 16% 14%, rgba(136, 216, 203, 0.14), transparent 38%),
+        radial-gradient(circle at 16% 14%, rgba(255, 111, 181, 0.14), transparent 38%),
         radial-gradient(circle at 85% 20%, rgba(158, 42, 59, 0.28), transparent 42%),
         radial-gradient(rgba(207, 162, 83, 0.18) 0.75px, transparent 0.75px);
       background-size: 100% 100%, 100% 100%, 14px 14px;
@@ -106,42 +106,78 @@
       background-image: radial-gradient(rgba(235, 208, 152, 0.08) 1px, transparent 1px), linear-gradient(to bottom, var(--tw-gradient-stops));
     }
 
-    /* 立绘舞台：拱门在后，飘带居中，人物冲出画框 */
-    .hero-stage { position: relative; aspect-ratio: 100 / 126; margin-top: 26px; perspective: 900px; perspective-origin: 50% 44%; --rx: 0deg; --ry: 0deg; }
-    .stage-arch { position: absolute; inset: 10% 1% 0; overflow: hidden; border-radius: 999px 999px 24px 24px;
-      background: radial-gradient(circle at 52% 44%, #efd29a, #8f2436 46%, #2b0911 100%);
-      border: 2px solid #cfa253; box-shadow: inset 0 0 0 6px rgba(249,243,234,.25), inset 0 -70px 70px rgba(20,11,18,.6); }
-    .stage-rays { position: absolute; left: 50%; top: 44%; width: 900px; height: 900px; margin: -450px 0 0 -450px;
-      background: repeating-conic-gradient(rgba(255,240,200,.2) 0 5deg, transparent 5deg 15deg); animation: raysSpin 60s linear infinite; }
-    .stage-word { position: absolute; top: 15%; width: 100%; text-align: center; font-size: clamp(30px, 8vw, 42px); font-weight: 700;
-      color: transparent; -webkit-text-stroke: 1px rgba(249,243,234,.4); }
-    .stage-shadow { position: absolute; z-index: 1; left: 22%; right: 12%; bottom: 14%; height: 9%;
-      background: radial-gradient(closest-side, rgba(12,3,7,.7), transparent); animation: shadowBreath 6s ease-in-out infinite; }
-    .stage-art { position: absolute; z-index: 2; top: 0; left: -7%; width: 114%; aspect-ratio: 1400 / 1347; pointer-events: none;
-      transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .25s ease-out; }
-    /* 两层前后错开景深，scale 抵消透视缩放，静止时严丝合缝 */
-    .stage-layer { position: absolute; inset: 0; }
-    .stage-layer img { display: block; width: 100%; height: 100%; animation: artFloat 6s ease-in-out infinite; }
-    .stage-ribbon { transform: translateZ(-26px) scale(1.0289); }
-    .stage-ribbon img { --lift: -3px; filter: drop-shadow(6px 10px 7px rgba(15,4,9,.5)); }
-    .stage-figure { transform: translateZ(26px) scale(.9711); }
-    .stage-figure img { --lift: -6px; filter: drop-shadow(1.5px 0 0 #fff6e4) drop-shadow(-1.5px 0 0 #fff6e4) drop-shadow(0 -1.5px 0 #fff6e4) drop-shadow(0 1.5px 0 #fff6e4) drop-shadow(10px 14px 10px rgba(15,4,9,.55)); }
+    /* 立绘舞台：近景构图，右手与左右飘带分层冲出画框 */
+    .hero-stage { --k: 1.5; --l: -0.12; --lr: 8deg; --rr: -24deg; --fa: 172deg; --ft: 78%; --rx: 0deg; --ry: 0deg;
+      position: relative; aspect-ratio: 365 / 420; max-width: 420px; margin: 44px auto 0;
+      perspective: 900px; perspective-origin: calc((var(--l) + var(--k) / 2) * 100%) calc((var(--k) * 0.418 - 0.091) * 100%); }
+    @media (min-width: 1024px) { .hero-stage { --k: 1.62; --l: -0.08; --lr: 22deg; --rr: -26deg; --fa: 158deg; --ft: 62%; } }
+    @media (min-width: 1280px) { .hero-stage { --k: 1.82; --l: -0.077; --lr: 28deg; --rr: -28deg; --fa: 152deg; --ft: 53%; } }
+    .stage-arch { position: absolute; inset: 40px 0 0; overflow: hidden; border-radius: 999px 999px 24px 24px;
+      background: radial-gradient(circle at 50% 42%, #f3dca6, #9e2a3b 48%, #3a0c14 100%);
+      border: 2px solid #cfa253; box-shadow: inset 0 0 0 6px rgba(249,243,234,.25), inset 0 -60px 60px rgba(20,11,18,.55); }
+    .stage-rays { position: absolute; left: 50%; top: 42%; width: 900px; height: 900px; margin: -450px 0 0 -450px;
+      background: repeating-conic-gradient(rgba(255,240,200,.22) 0 5deg, transparent 5deg 15deg); animation: raysSpin 60s linear infinite; }
+    .stage-word { position: absolute; top: 22%; width: 100%; text-align: center; font-size: 40px; font-weight: 700;
+      color: transparent; -webkit-text-stroke: 1px rgba(249,243,234,.55); }
+    .stage-ring { position: absolute; z-index: 1; left: 4%; right: 4%; top: 46%; height: 90px; border-radius: 50%; padding: 3px;
+      transform: rotate(-12deg); background: var(--holo); background-size: 200% 100%; animation: holo 5s linear infinite;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+    .stage-art { position: absolute; z-index: 2; left: calc(var(--l) * 100%); top: -9.1%; width: calc(var(--k) * 100%); aspect-ratio: 1700 / 1636;
+      pointer-events: none; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .25s ease-out; }
+    .stage-layer { position: absolute; inset: 0; --floor: calc(1.3 / var(--k) * 100%); }
+    .stage-layer img { display: block; width: 100%; height: 100%; }
+    /* 飘带在后景 */
+    .stage-ribbon { transform: translateZ(-30px) scale(1.0333); clip-path: polygon(-60% -40%, 160% -40%, 160% var(--floor), -60% var(--floor)); }
+    .stage-ribbon img { filter: drop-shadow(8px 12px 8px rgba(12,3,8,.55)); }
+    .ribbon-left img { transform-origin: 14.7% 50.7%; transform: rotate(var(--lr)); animation: swayL 6s ease-in-out infinite;
+      -webkit-mask-image: linear-gradient(var(--fa), #000 calc(var(--ft) - 7%), transparent var(--ft));
+      mask-image: linear-gradient(var(--fa), #000 calc(var(--ft) - 7%), transparent var(--ft)); }
+    .ribbon-right img { transform-origin: 68.1% 42.2%; transform: rotate(var(--rr)); animation: swayR 7s ease-in-out infinite; }
+    /* 人物：肩部以下裁在拱门内 */
+    .stage-figure { --x0: calc((0.012 - var(--l)) / var(--k) * 100%); --x1: calc((0.988 - var(--l)) / var(--k) * 100%);
+      clip-path: polygon(-20% -20%, 120% -20%, 120% 35.1%, var(--x1) 35.1%, var(--x1) var(--floor), var(--x0) var(--floor), var(--x0) 35.1%, -20% 35.1%); }
+    .stage-figure img { filter: drop-shadow(1.5px 0 0 #fff6e4) drop-shadow(-1.5px 0 0 #fff6e4) drop-shadow(0 -1.5px 0 #fff6e4) drop-shadow(10px 12px 10px rgba(12,3,8,.5)); }
+    /* 右手在最前景，向外探出 */
+    .stage-hand { transform: translateZ(30px) scale(.9667); }
+    .stage-hand img { transform-origin: 58.4% 26.3%; transform: scale(1.05); animation: handPop 4.5s ease-in-out infinite;
+      filter: drop-shadow(1.5px 0 0 #fff6e4) drop-shadow(0 -1.5px 0 #fff6e4) drop-shadow(0 1.5px 0 #fff6e4) drop-shadow(0 0 7px rgba(255,111,181,.7)) drop-shadow(14px 18px 11px rgba(12,3,8,.6)); }
     .stage-plate { position: absolute; z-index: 3; left: 5%; right: 5%; bottom: -12px; padding: 10px 14px; text-align: center;
-      color: #f9f3ea; background: rgba(76,16,25,.9); border: 1px solid #cfa253; border-radius: 14px;
-      transform: rotate(-2deg); box-shadow: 5px 5px 0 #88d8cb; }
-    #top { overflow-x: clip; }
-    @media (max-width: 420px) { .hero-stage { aspect-ratio: 100 / 132; } .stage-plate { padding: 8px 10px; } }
+      color: #f9f3ea; background: rgba(76,16,25,.92); border-radius: 14px;
+      transform: rotate(-2deg); box-shadow: 5px 5px 0 #ff7fbf, 0 0 22px rgba(255,111,181,.45); }
     @keyframes raysSpin { to { transform: rotate(360deg); } }
-    @keyframes artFloat { 50% { transform: translateY(var(--lift)); } }
-    @keyframes shadowBreath { 50% { transform: scale(.9); opacity: .75; } }
-    @media (prefers-reduced-motion: reduce) { .stage-rays, .stage-shadow, .stage-layer img { animation: none; } .stage-art { transition: none; } }
+    @keyframes swayL { 50% { transform: rotate(calc(var(--lr) + 4deg)); } }
+    @keyframes swayR { 50% { transform: rotate(calc(var(--rr) - 3deg)); } }
+    @keyframes handPop { 50% { transform: translate(.3%, -.4%) scale(1.1); } }
 
-    .offset-border-mint {
-      box-shadow: 7px 7px 0px #88d8cb, 7px 7px 0px 1.5px #4c1019;
+    /* 炫彩粉：原先的薄荷绿全部换成流动渐变（janitor 风） */
+    :root { --holo: linear-gradient(110deg, #ff5fad 0%, #ffc4e6 16%, #d59bff 34%, #ff85c2 50%, #ffcfb5 66%, #ff9be0 82%, #ff5fad 100%);
+      --holo-ink: linear-gradient(110deg, #c81e6a 0%, #9b3fc4 35%, #d63f86 65%, #c81e6a 100%); }
+    .dark { --holo-ink: var(--holo); }
+    @keyframes holo { to { background-position: 200% 50%; } }
+    .dark [class*="dark:text-liturgy-mint"], [class~="text-liturgy-mint"], [class~="text-liturgy-mintdeep"] {
+      background-image: var(--holo-ink); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; animation: holo 5s linear infinite; }
+    .dark [class*="bg-liturgy-mint"][class*="dark:text-liturgy-mint"] { box-shadow: inset 0 0 0 99px rgba(255,111,181,.2); }
+    [class*="border-liturgy-mint"] { position: relative; border-color: transparent !important; box-shadow: 0 0 14px rgba(255,111,181,.28); }
+    .offset-border-mint { border-color: transparent !important; }
+    [class*="border-liturgy-mint"]::before, .offset-border-mint::before, .stage-plate::before {
+      content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+      background: var(--holo); background-size: 200% 100%; animation: holo 5s linear infinite;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+    .offset-border-mint::before, article[class*="border-liturgy-mint"]::before { inset: -2px; padding: 2.5px; }
+    [class~="bg-liturgy-mint"], [class~="bg-liturgy-mintdeep"] { background-image: var(--holo); background-size: 200% 100%; animation: holo 4s linear infinite; }
+    [class~="bg-liturgy-mintdeep"] { color: #4c1019 !important; }
+    article[class*="border-liturgy-mint"] { box-shadow: 7px 7px 0 rgba(255,111,181,.55), 0 0 26px rgba(255,111,181,.3) !important; }
+    html:not(.dark) .stage-ribbon img { filter: drop-shadow(6px 9px 8px rgba(76,16,25,.25)); }
+    html, body { overflow-x: clip; }
+    @media (prefers-reduced-motion: reduce) {
+      .stage-rays, .stage-ring, .stage-layer img, .stage-plate::before, .offset-border-mint::before,
+      [class*="liturgy-mint"], [class*="liturgy-mint"]::before { animation: none !important; }
+      .stage-art { transition: none; }
     }
 
-    .dark .offset-border-mint {
-      box-shadow: 7px 7px 0px #2b7a78, 7px 7px 0px 1.5px #cfa253;
+    .offset-border-mint {
+      box-shadow: 7px 7px 0px #ff7fbf, 0 0 38px rgba(255,111,181,.35);
     }
 
     .arch-top {
@@ -321,16 +357,18 @@
             </span>
           </div>
 
-          <!-- 立绘舞台：仓库根目录的 dahmain.webp（人物）与 dahribbon.webp（飘带），两张同尺寸透明图叠放 -->
+          <!-- 立绘舞台：四张同尺寸透明图叠放（人物 dah-figure、右手 dah-hand、左右飘带 dah-ribbon-l / r） -->
           <div id="heroStage" class="hero-stage">
             <div class="stage-arch" aria-hidden="true">
               <div class="stage-rays"></div>
               <div class="stage-word font-display">NADÂMEAUS</div>
             </div>
-            <div class="stage-shadow" aria-hidden="true"></div>
+            <div class="stage-ring" aria-hidden="true"></div>
             <div class="stage-art">
-              <div class="stage-layer stage-ribbon"><img src="dahribbon.webp" alt="" width="1400" height="1347" onerror="this.remove()" /></div>
-              <div class="stage-layer stage-figure"><img src="dahmain.webp" alt="那达慕斯立绘" width="1400" height="1347" onerror="this.remove()" /></div>
+              <div class="stage-layer stage-ribbon ribbon-left"><img src="dah-ribbon-l.webp" alt="" onerror="this.remove()" /></div>
+              <div class="stage-layer stage-ribbon ribbon-right"><img src="dah-ribbon-r.webp" alt="" onerror="this.remove()" /></div>
+              <div class="stage-layer stage-figure"><img src="dah-figure.webp" alt="那达慕斯立绘" onerror="this.remove()" /></div>
+              <div class="stage-layer stage-hand"><img src="dah-hand.webp" alt="" onerror="this.remove()" /></div>
             </div>
             <div class="stage-plate">
               <h2 data-i18n="cardName" class="font-serif text-2xl font-bold">那达慕斯</h2>
