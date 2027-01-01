@@ -38,56 +38,19 @@
       background-image: radial-gradient(rgba(235, 208, 152, 0.08) 1px, transparent 1px), linear-gradient(to bottom, var(--tw-gradient-stops));
     }
 
-    /* 立绘舞台：近景构图，右手与左右飘带分层冲出画框 */
-    .hero-stage { --k: 1.5; --l: -0.12; --lr: 8deg; --rr: -24deg; --fa: 172deg; --ft: 78%; --rx: 0deg; --ry: 0deg;
-      position: relative; aspect-ratio: 365 / 420; max-width: 420px; margin: 44px auto 0;
-      perspective: 900px; perspective-origin: calc((var(--l) + var(--k) / 2) * 100%) calc((var(--k) * 0.418 - 0.091) * 100%); }
-    @media (min-width: 1024px) { .hero-stage { --k: 1.62; --l: -0.08; --lr: 22deg; --rr: -26deg; --fa: 158deg; --ft: 62%; } }
-    @media (min-width: 1280px) { .hero-stage { --k: 1.82; --l: -0.077; --lr: 28deg; --rr: -28deg; --fa: 152deg; --ft: 53%; } }
-    .stage-arch { position: absolute; inset: 40px 0 0; overflow: hidden; border-radius: 999px 999px 24px 24px;
-      background: radial-gradient(circle at 50% 42%, rgba(255,226,174,.98) 0%, rgba(193,48,62,.96) 29%, rgba(132,20,39,.98) 61%, #3a0c14 100%), #7c1d2b;
-      background-image: repeating-conic-gradient(from -8deg at 50% 43%, rgba(255,224,173,.13) 0deg 7deg, transparent 7deg 17deg), radial-gradient(circle at 50% 42%, #f3dca6 0%, #bd3c4b 31%, #86172b 60%, #3a0c14 100%);
-      border: 2px solid #cfa253; box-shadow: inset 0 0 0 6px rgba(249,243,234,.25), inset 0 -60px 60px rgba(20,11,18,.55); }
-    .stage-rays { position: absolute; left: 50%; top: 42%; width: 900px; height: 900px; margin: -450px 0 0 -450px;
-      background: repeating-conic-gradient(rgba(255,240,200,.22) 0 5deg, transparent 5deg 15deg); animation: raysSpin 60s linear infinite; }
-    .stage-word { position: absolute; top: 22%; width: 100%; text-align: center; font-size: 40px; font-weight: 700;
-      color: transparent; -webkit-text-stroke: 1px rgba(249,243,234,.55); }
-    .stage-ring { position: absolute; z-index: 1; left: 4%; right: 4%; top: 46%; height: 90px; border-radius: 50%; padding: 3px;
-      transform: rotate(-12deg); background: var(--holo); background-size: 200% 100%; animation: holo 5s linear infinite;
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-    .stage-art { position: absolute; z-index: 2; left: calc(var(--l) * 100%); top: -9.1%; width: calc(var(--k) * 100%); aspect-ratio: 1700 / 1636;
-      pointer-events: none; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .25s ease-out; }
-    .stage-layer { position: absolute; inset: 0; --floor: calc(1.3 / var(--k) * 100%); }
-    .stage-layer img { display: block; width: 100%; height: 100%; }
-    /* 飘带在后景 */
-    .stage-ribbon { transform: translateZ(-30px) scale(1.0333); clip-path: polygon(-60% -40%, 160% -40%, 160% var(--floor), -60% var(--floor)); }
-    .stage-ribbon img { filter: drop-shadow(8px 12px 8px rgba(12,3,8,.55)); }
-    .ribbon-left img { transform-origin: 14.7% 50.7%; transform: rotate(var(--lr)); animation: swayL 6s ease-in-out infinite;
-      -webkit-mask-image: linear-gradient(var(--fa), #000 calc(var(--ft) - 7%), transparent var(--ft));
-      mask-image: linear-gradient(var(--fa), #000 calc(var(--ft) - 7%), transparent var(--ft)); }
-    .ribbon-right img {
-      transform-origin: 68.1% 42.2%;
-      transform: translateY(3%) rotate(var(--rr)) scale(.94);
-      animation: swayR 7s ease-in-out infinite;
-      /* 收住右侧飘带过高的尖端，让它从人物肩后自然露出 */
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 82%, transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 82%, transparent 100%);
-    }
-    /* 人物：肩部以下裁在拱门内 */
-    .stage-figure { --x0: calc((0.012 - var(--l)) / var(--k) * 100%); --x1: calc((0.988 - var(--l)) / var(--k) * 100%);
-      clip-path: polygon(-20% -20%, 120% -20%, 120% 35.1%, var(--x1) 35.1%, var(--x1) var(--floor), var(--x0) var(--floor), var(--x0) 35.1%, -20% 35.1%); }
-    .stage-figure img { filter: drop-shadow(1.5px 0 0 #fff6e4) drop-shadow(-1.5px 0 0 #fff6e4) drop-shadow(0 -1.5px 0 #fff6e4) drop-shadow(10px 12px 10px rgba(12,3,8,.5)); }
-    /* 右手在最前景，向外探出 */
-    .stage-hand { transform: translateZ(30px) scale(.9667); }
-    .stage-hand img { transform-origin: 58.4% 26.3%; transform: scale(1.05); animation: handPop 4.5s ease-in-out infinite;
-      filter: drop-shadow(1.5px 0 0 #fff6e4) drop-shadow(0 -1.5px 0 #fff6e4) drop-shadow(0 1.5px 0 #fff6e4) drop-shadow(0 0 7px rgba(255,111,181,.7)) drop-shadow(14px 18px 11px rgba(12,3,8,.6)); }
-    .stage-plate { position: absolute; z-index: 3; left: 5%; right: 5%; bottom: -12px; padding: 10px 14px; text-align: center;
-      color: #f9f3ea; background: rgba(76,16,25,.92); border-radius: 14px;
-      transform: rotate(-2deg); box-shadow: 5px 5px 0 #ff7fbf, 0 0 22px rgba(255,111,181,.45); }
-    @keyframes raysSpin { to { transform: rotate(360deg); } }
-    @keyframes swayL { 50% { transform: rotate(calc(var(--lr) + 4deg)); } }
-    @keyframes swayR { 50% { transform: translateY(3%) rotate(calc(var(--rr) - 3deg)) scale(.94); } }
-    @keyframes handPop { 50% { transform: translate(.3%, -.4%) scale(1.1); } }
+    /* 立绘舞台：完整透明立绘，铭牌在前景遮挡下缘 */
+    .hero-stage { position:relative; aspect-ratio:365 / 420; max-width:420px; margin:44px auto 0; isolation:isolate; overflow:visible; --rx:0deg; --ry:0deg; }
+    @media (min-width:1024px) { .hero-stage { max-width:440px; margin-top:38px; } }
+    @media (max-width:767px) { .hero-stage { width:min(100%,390px); margin-top:28px; } }
+    .stage-arch { position:absolute; inset:40px 0 0; overflow:hidden; border-radius:999px 999px 24px 24px; background:radial-gradient(circle at 50% 42%,#f3dca6 0%,#bd3c4b 31%,#86172b 60%,#3a0c14 100%); background-image:repeating-conic-gradient(from -8deg at 50% 43%,rgba(255,224,173,.13) 0deg 7deg,transparent 7deg 17deg),radial-gradient(circle at 50% 42%,#f3dca6 0%,#bd3c4b 31%,#86172b 60%,#3a0c14 100%); border:2px solid #cfa253; box-shadow:inset 0 0 0 6px rgba(249,243,234,.25),inset 0 -60px 60px rgba(20,11,18,.55); }
+    .stage-rays { position:absolute; left:50%; top:42%; width:900px; height:900px; margin:-450px 0 0 -450px; background:repeating-conic-gradient(rgba(255,240,200,.22) 0 5deg,transparent 5deg 15deg); animation:raysSpin 60s linear infinite; }
+    .stage-word { position:absolute; top:22%; width:100%; text-align:center; font-size:40px; font-weight:700; color:transparent; -webkit-text-stroke:1px rgba(249,243,234,.55); }
+    .stage-ring { position:absolute; z-index:1; left:4%; right:4%; top:46%; height:90px; border-radius:50%; padding:3px; transform:rotate(-12deg); background:var(--holo); background-size:200% 100%; animation:holo 5s linear infinite; -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
+    .stage-art { position:absolute; z-index:2; left:-13%; top:-7%; width:126%; aspect-ratio:1700 / 1636; pointer-events:none; transform:rotateX(var(--rx)) rotateY(var(--ry)); transition:transform .25s ease-out; }
+    .stage-full-portrait img { display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(8px 12px 10px rgba(12,3,8,.42)); }
+    .stage-plate { position:absolute; z-index:5; left:5%; right:5%; bottom:-12px; padding:12px 14px; text-align:center; color:#f9f3ea; background:rgba(76,16,25,.97); border:1px solid rgba(207,162,83,.85); border-radius:14px; transform:rotate(-2deg); box-shadow:5px 5px 0 #ff7fbf,0 0 22px rgba(255,111,181,.45); }
+    @media (max-width:767px) { .stage-plate { left:2%; right:2%; bottom:-7px; padding:12px 10px; } }
+    @keyframes raysSpin { to { transform:rotate(360deg); } }
 
     /* 炫彩粉：原先的薄荷绿全部换成流动渐变（janitor 风） */
     :root { --holo: linear-gradient(110deg, #ff5fad 0%, #ffc4e6 16%, #d59bff 34%, #ff85c2 50%, #ffcfb5 66%, #ff9be0 82%, #ff5fad 100%);
