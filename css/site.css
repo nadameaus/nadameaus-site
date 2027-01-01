@@ -53,11 +53,12 @@
       50% { transform:rotate(1.8deg) translateY(-5px) scale(1.008); }
     }
     @media (prefers-reduced-motion:reduce) { .stage-art { animation:none; } }
-    /* Nameplate intentionally overlays the lower portrait area, including the circled shorts/hip region. */
-    .stage-plate { position:absolute; z-index:5; left:2%; right:2%; bottom:25%; min-height:82px; padding:15px 14px; text-align:center; color:#f9f3ea; background:rgba(76,16,25,.99); border:1px solid rgba(207,162,83,.95); border-radius:14px; transform:rotate(-1deg); box-shadow:5px 5px 0 #ff7fbf,0 0 22px rgba(255,111,181,.45); }
-    .stage-plate h2 { line-height:1.25; }
-    @media (min-width:1024px) { .stage-plate { left:3%; right:3%; bottom:24%; min-height:86px; padding:16px 18px; } }
-    @media (max-width:767px) { .stage-plate { left:1%; right:1%; bottom:24%; min-height:88px; padding:14px 10px; } }
+    /* Nameplate sits at the foot of the framed portrait, masking only the hip/shorts area.
+       The legs and long ribbons remain free to extend beyond the arch on either side. */
+    .stage-plate { position:absolute; z-index:5; left:12%; right:12%; bottom:3%; min-height:88px; padding:14px 14px; text-align:center; color:#f9f3ea; background:rgba(76,16,25,.96); border:1px solid rgba(207,162,83,.9); border-radius:18px; transform:rotate(-1deg); box-shadow:5px 5px 0 #ff7fbf,0 0 22px rgba(255,111,181,.35); backdrop-filter:blur(5px); }
+    .stage-plate h2 { line-height:1.2; }
+    @media (min-width:1024px) { .stage-plate { left:11%; right:11%; bottom:3%; min-height:92px; padding:15px 18px; } }
+    @media (max-width:767px) { .stage-plate { left:8%; right:8%; bottom:2%; min-height:84px; padding:12px 10px; } }
     @keyframes raysSpin { to { transform:rotate(360deg); } }
 
     /* 炫彩粉：原先的薄荷绿全部换成流动渐变（janitor 风） */
