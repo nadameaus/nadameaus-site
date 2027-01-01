@@ -45,7 +45,8 @@
     @media (min-width: 1024px) { .hero-stage { --k: 1.62; --l: -0.08; --lr: 22deg; --rr: -26deg; --fa: 158deg; --ft: 62%; } }
     @media (min-width: 1280px) { .hero-stage { --k: 1.82; --l: -0.077; --lr: 28deg; --rr: -28deg; --fa: 152deg; --ft: 53%; } }
     .stage-arch { position: absolute; inset: 40px 0 0; overflow: hidden; border-radius: 999px 999px 24px 24px;
-      background: radial-gradient(circle at 50% 42%, #f3dca6, #9e2a3b 48%, #3a0c14 100%);
+      background: radial-gradient(circle at 50% 42%, rgba(255,226,174,.98) 0%, rgba(193,48,62,.96) 29%, rgba(132,20,39,.98) 61%, #3a0c14 100%), #7c1d2b;
+      background-image: repeating-conic-gradient(from -8deg at 50% 43%, rgba(255,224,173,.13) 0deg 7deg, transparent 7deg 17deg), radial-gradient(circle at 50% 42%, #f3dca6 0%, #bd3c4b 31%, #86172b 60%, #3a0c14 100%);
       border: 2px solid #cfa253; box-shadow: inset 0 0 0 6px rgba(249,243,234,.25), inset 0 -60px 60px rgba(20,11,18,.55); }
     .stage-rays { position: absolute; left: 50%; top: 42%; width: 900px; height: 900px; margin: -450px 0 0 -450px;
       background: repeating-conic-gradient(rgba(255,240,200,.22) 0 5deg, transparent 5deg 15deg); animation: raysSpin 60s linear infinite; }
