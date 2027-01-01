@@ -58,7 +58,7 @@
     .stage-plate { position:absolute; z-index:5; left:12%; right:12%; bottom:1%; min-height:88px; padding:14px 14px; text-align:center; color:#f9f3ea; background:rgba(76,16,25,.96); border:1px solid rgba(207,162,83,.9); border-radius:18px; transform:rotate(-1deg); box-shadow:5px 5px 0 #ff7fbf,0 0 22px rgba(255,111,181,.35); backdrop-filter:blur(5px); }
     .stage-plate h2 { line-height:1.2; }
     @media (min-width:1024px) { .stage-plate { left:11%; right:11%; bottom:1%; min-height:92px; padding:15px 18px; } }
-    @media (max-width:767px) { .stage-plate { left:8%; right:8%; bottom:4%; min-height:84px; padding:12px 10px; } }
+    @media (max-width:767px) { .stage-art { top:5%; } .stage-plate { left:8%; right:8%; bottom:4%; min-height:84px; padding:12px 10px; } }
     @keyframes raysSpin { to { transform:rotate(360deg); } }
 
     /* 炫彩粉：原先的薄荷绿全部换成流动渐变（janitor 风） */
