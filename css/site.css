@@ -1,0 +1,99 @@
+    /* 圣颂立绘卡背景：酒红菱格、象牙拱门与半调网点质感 */
+    .liturgy-backdrop {
+      background-color: #f9f3ea;
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(255, 111, 181, 0.22), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(158, 42, 59, 0.14), transparent 40%),
+        radial-gradient(#7c1d2b 0.75px, transparent 0.75px);
+      background-size: 100% 100%, 100% 100%, 14px 14px;
+    }
+
+    .dark .liturgy-backdrop {
+      background-color: #140b12;
+      background-image:
+        radial-gradient(circle at 16% 14%, rgba(255, 111, 181, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(158, 42, 59, 0.28), transparent 42%),
+        radial-gradient(rgba(207, 162, 83, 0.18) 0.75px, transparent 0.75px);
+      background-size: 100% 100%, 100% 100%, 14px 14px;
+    }
+
+    /* 错位硬边描边与半调网点卡片 */
+    .halftone-card {
+      position: relative;
+      background-image: radial-gradient(rgba(124, 29, 43, 0.08) 1px, transparent 1px);
+      background-size: 8px 8px;
+    }
+
+    .dark .halftone-card {
+      background-image: radial-gradient(rgba(235, 208, 152, 0.08) 1px, transparent 1px);
+      background-size: 8px 8px;
+    }
+
+    .halftone-card.bg-gradient-to-b {
+      background-image: radial-gradient(rgba(124, 29, 43, 0.08) 1px, transparent 1px), linear-gradient(to bottom, var(--tw-gradient-stops));
+      background-size: 8px 8px, 100% 100%;
+    }
+
+    .dark .halftone-card.bg-gradient-to-b {
+      background-image: radial-gradient(rgba(235, 208, 152, 0.08) 1px, transparent 1px), linear-gradient(to bottom, var(--tw-gradient-stops));
+    }
+
+    /* 立绘舞台：完整透明立绘，铭牌在前景遮挡下缘 */
+    .hero-stage { position:relative; aspect-ratio:365 / 420; max-width:420px; margin:44px auto 0; isolation:isolate; overflow:visible; --rx:0deg; --ry:0deg; }
+    @media (min-width:1024px) { .hero-stage { max-width:440px; margin-top:38px; } }
+    @media (max-width:767px) { .hero-stage { width:min(100%,390px); margin-top:28px; } }
+    .stage-arch { position:absolute; inset:40px 0 0; overflow:hidden; border-radius:999px 999px 24px 24px; background:radial-gradient(circle at 50% 42%,#f3dca6 0%,#bd3c4b 31%,#86172b 60%,#3a0c14 100%); background-image:repeating-conic-gradient(from -8deg at 50% 43%,rgba(255,224,173,.13) 0deg 7deg,transparent 7deg 17deg),radial-gradient(circle at 50% 42%,#f3dca6 0%,#bd3c4b 31%,#86172b 60%,#3a0c14 100%); border:2px solid #cfa253; box-shadow:inset 0 0 0 6px rgba(249,243,234,.25),inset 0 -60px 60px rgba(20,11,18,.55); }
+    .stage-rays { position:absolute; left:50%; top:42%; width:900px; height:900px; margin:-450px 0 0 -450px; background:repeating-conic-gradient(rgba(255,240,200,.22) 0 5deg,transparent 5deg 15deg); animation:raysSpin 60s linear infinite; }
+    .stage-word { position:absolute; top:22%; width:100%; text-align:center; font-size:40px; font-weight:700; color:transparent; -webkit-text-stroke:1px rgba(249,243,234,.55); }
+    .stage-ring { position:absolute; z-index:1; left:4%; right:4%; top:46%; height:90px; border-radius:50%; padding:3px; transform:rotate(-12deg); background:var(--holo); background-size:200% 100%; animation:holo 5s linear infinite; -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
+    .stage-art { position:absolute; z-index:2; left:-13%; top:-7%; width:126%; aspect-ratio:1700 / 1636; pointer-events:none; transform:rotateX(var(--rx)) rotateY(var(--ry)); transition:transform .25s ease-out; }
+    .stage-full-portrait img { display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(8px 12px 10px rgba(12,3,8,.42)); }
+    .stage-plate { position:absolute; z-index:5; left:5%; right:5%; bottom:-12px; padding:12px 14px; text-align:center; color:#f9f3ea; background:rgba(76,16,25,.97); border:1px solid rgba(207,162,83,.85); border-radius:14px; transform:rotate(-2deg); box-shadow:5px 5px 0 #ff7fbf,0 0 22px rgba(255,111,181,.45); }
+    @media (max-width:767px) { .stage-plate { left:2%; right:2%; bottom:-7px; padding:12px 10px; } }
+    @keyframes raysSpin { to { transform:rotate(360deg); } }
+
+    /* 炫彩粉：原先的薄荷绿全部换成流动渐变（janitor 风） */
+    :root { --holo: linear-gradient(110deg, #ff5fad 0%, #ffc4e6 16%, #d59bff 34%, #ff85c2 50%, #ffcfb5 66%, #ff9be0 82%, #ff5fad 100%);
+      --holo-ink: linear-gradient(110deg, #c81e6a 0%, #9b3fc4 35%, #d63f86 65%, #c81e6a 100%); }
+    .dark { --holo-ink: var(--holo); }
+    @keyframes holo { to { background-position: 200% 50%; } }
+    .dark [class*="dark:text-liturgy-mint"], [class~="text-liturgy-mint"], [class~="text-liturgy-mintdeep"] {
+      background-image: var(--holo-ink); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; animation: holo 5s linear infinite; }
+    .dark [class*="bg-liturgy-mint"][class*="dark:text-liturgy-mint"] { box-shadow: inset 0 0 0 99px rgba(255,111,181,.2); }
+    [class*="border-liturgy-mint"] { position: relative; border-color: transparent !important; box-shadow: 0 0 14px rgba(255,111,181,.28); }
+    .offset-border-mint { border-color: transparent !important; }
+    [class*="border-liturgy-mint"]::before, .offset-border-mint::before, .stage-plate::before {
+      content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+      background: var(--holo); background-size: 200% 100%; animation: holo 5s linear infinite;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+    .offset-border-mint::before, article[class*="border-liturgy-mint"]::before { inset: -2px; padding: 2.5px; }
+    [class~="bg-liturgy-mint"], [class~="bg-liturgy-mintdeep"] { background-image: var(--holo); background-size: 200% 100%; animation: holo 4s linear infinite; }
+    [class~="bg-liturgy-mintdeep"] { color: #4c1019 !important; }
+    article[class*="border-liturgy-mint"] { box-shadow: 7px 7px 0 rgba(255,111,181,.55), 0 0 26px rgba(255,111,181,.3) !important; }
+    html:not(.dark) .stage-ribbon img { filter: drop-shadow(6px 9px 8px rgba(76,16,25,.25)); }
+    html, body { overflow-x: clip; }
+    @media (prefers-reduced-motion: reduce) {
+      .stage-rays, .stage-ring, .stage-layer img, .stage-plate::before, .offset-border-mint::before,
+      [class*="liturgy-mint"], [class*="liturgy-mint"]::before { animation: none !important; }
+      .stage-art { transition: none; }
+    }
+
+    .offset-border-mint {
+      box-shadow: 7px 7px 0px #ff7fbf, 0 0 38px rgba(255,111,181,.35);
+    }
+
+    .arch-top {
+      border-top-left-radius: 9999px;
+      border-top-right-radius: 9999px;
+    }
+
+    .gold-rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(207, 162, 83, 0.75), transparent);
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
