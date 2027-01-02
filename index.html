@@ -67,7 +67,6 @@
     })();
   </script>
   <link rel="stylesheet" href="css/site.css" />
-  <link rel="stylesheet" href="css/auth.css" />
 </head>
 <body class="liturgy-backdrop text-liturgy-deepred dark:text-liturgy-ivory min-h-screen antialiased selection:bg-liturgy-mint/50 selection:text-liturgy-deepred transition-colors duration-300">
   <!-- 背景装饰：旋转星芒与圣颂光环 -->
@@ -86,7 +85,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <a href="#top" class="flex items-center gap-3 group focus:outline-none">
         <!-- 头像 -->
-        <button id="accountOpen" type="button" aria-label="登录 / 个人存档" title="登录 / 个人存档" class="w-10 h-10 shrink-0 rounded-full border border-liturgy-gold bg-liturgy-burgundy text-liturgy-ivory shadow-sm grid place-items-center hover:scale-105 transition-transform"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20c.7-3.2 3.1-5 7.2-5s6.5 1.8 7.2 5"/></svg></button>
+        <a id="accountOpen" href="login.html" aria-label="登录 / 个人账户" title="登录 / 个人账户" class="w-10 h-10 shrink-0 rounded-full border border-liturgy-gold bg-liturgy-burgundy text-liturgy-ivory shadow-sm grid place-items-center hover:scale-105 transition-transform"> <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20c.7-3.2 3.1-5 7.2-5s6.5 1.8 7.2 5"/></svg> </a>
         <div class="leading-tight whitespace-nowrap">
           <div class="font-serif font-bold text-base sm:text-lg tracking-wider text-liturgy-deepred dark:text-liturgy-ivory">
             那达慕斯
@@ -720,50 +719,6 @@
     </div>
   </div>
 
-  <!-- Account / Authentication / Personal archives -->
-  <div id="accountModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/65 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
-    <section class="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl border border-liturgy-gold/60 bg-liturgy-ivory dark:bg-liturgy-plum text-liturgy-deepred dark:text-liturgy-ivory shadow-2xl">
-      <div class="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-liturgy-gold/35 bg-liturgy-ivory/95 dark:bg-liturgy-plum/95 backdrop-blur px-5 py-4">
-        <div><p class="text-[10px] tracking-[.25em] text-liturgy-burgundy dark:text-liturgy-gold">NADEMSTECH ACCOUNT</p><h2 id="accountTitle" class="font-serif text-xl font-bold">账户与个人存档</h2></div>
-        <button id="accountClose" type="button" class="rounded-full border border-liturgy-gold/50 px-3 py-1.5 text-sm">关闭</button>
-      </div>
-      <div class="p-5 sm:p-6 space-y-5">
-        <div id="accountStatus" class="rounded-xl border border-liturgy-gold/40 bg-white/60 dark:bg-black/20 p-3 text-sm">正在检查认证配置……</div>
-        <div id="authPanel" class="space-y-4">
-          <div class="grid grid-cols-2 gap-2">
-            <button id="googleLogin" type="button" class="rounded-xl border border-liturgy-gold/60 px-3 py-3 font-semibold hover:bg-liturgy-gold/10">使用 Google 登录</button>
-            <button id="emailMode" type="button" class="rounded-xl border border-liturgy-gold/60 px-3 py-3 font-semibold hover:bg-liturgy-gold/10">邮箱验证码</button>
-            <button id="phoneMode" type="button" class="col-span-2 rounded-xl border border-liturgy-gold/60 px-3 py-3 font-semibold hover:bg-liturgy-gold/10">中国手机号 / 国际手机号</button>
-          </div>
-          <form id="otpRequestForm" class="space-y-3">
-            <label id="identityLabel" for="authIdentity" class="block text-sm font-semibold">邮箱地址</label>
-            <input id="authIdentity" type="email" autocomplete="email" required placeholder="name@example.com" class="w-full rounded-xl border border-liturgy-gold/50 bg-white dark:bg-black/20 px-4 py-3 outline-none focus:ring-2 focus:ring-liturgy-mintdeep"/>
-            <button id="sendOtp" type="submit" class="w-full rounded-xl bg-liturgy-burgundy px-4 py-3 font-bold text-liturgy-ivory border border-liturgy-gold/70">发送验证码</button>
-          </form>
-          <form id="otpVerifyForm" class="hidden space-y-3">
-            <label for="authCode" class="block text-sm font-semibold">输入收到的 6 位验证码</label>
-            <input id="authCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required placeholder="000000" class="w-full rounded-xl border border-liturgy-gold/50 bg-white dark:bg-black/20 px-4 py-3 tracking-[.4em] text-center text-xl"/>
-            <button type="submit" class="w-full rounded-xl bg-liturgy-burgundy px-4 py-3 font-bold text-liturgy-ivory border border-liturgy-gold/70">验证并登录</button>
-          </form>
-          <p class="text-xs leading-relaxed opacity-70">邮箱和手机号使用一次性验证码，不需要设置密码。手机号需在认证服务后台配置短信供应商；短信签名能否显示为 Nademstech 取决于供应商与当地审核。</p>
-        </div>
-        <div id="signedInPanel" class="hidden space-y-4">
-          <div class="flex items-center justify-between gap-3"><div><p class="text-xs opacity-65">当前账户</p><p id="accountIdentity" class="font-semibold break-all"></p></div><button id="signOut" type="button" class="rounded-lg border border-liturgy-gold/60 px-3 py-2 text-sm">退出登录</button></div>
-          <div class="border-t border-liturgy-gold/30 pt-4 space-y-3">
-            <div><h3 class="font-serif text-lg font-bold">我的故事存档</h3><p class="text-xs opacity-65">每份存档拥有独立故事编号；当前仅提供存档管理，不接入 AI 聊天。</p></div>
-            <form id="archiveForm" class="space-y-2">
-              <input id="archiveTitle" required maxlength="80" placeholder="存档名称，例如：初遇篇" class="w-full rounded-xl border border-liturgy-gold/50 bg-white dark:bg-black/20 px-3 py-2.5"/>
-              <textarea id="archiveContent" rows="4" placeholder="存档内容（可先写设定、剧情摘要或备注）" class="w-full rounded-xl border border-liturgy-gold/50 bg-white dark:bg-black/20 px-3 py-2.5"></textarea>
-              <button type="submit" class="w-full rounded-xl bg-liturgy-burgundy px-4 py-3 font-bold text-liturgy-ivory">创建云端存档</button>
-            </form>
-            <div id="archiveList" class="space-y-2"><p class="text-sm opacity-60">登录后加载存档。</p></div>
-          </div>
-        </div>
-        <p id="accountMessage" role="status" aria-live="polite" class="text-sm"></p>
-      </div>
-    </section>
-  </div>
-
   <!-- Toast 提示 -->
   <div
     id="toast"
@@ -774,7 +729,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-config.js" defer></script>
-  <script src="js/auth.js" defer></script>
   <script src="js/site.js" defer></script>
 </body>
 </html>
