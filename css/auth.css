@@ -1,0 +1,6 @@
+/* Account and archive dialog */
+#accountModal input, #accountModal textarea { color: inherit; }
+#accountModal button:focus-visible, #accountModal input:focus-visible, #accountModal textarea:focus-visible { outline: 2px solid #c2397c; outline-offset: 2px; }
+#archiveList .archive-row { border:1px solid rgba(207,162,83,.45); border-radius:14px; padding:12px; background:rgba(255,255,255,.45); }
+.dark #archiveList .archive-row { background:rgba(0,0,0,.18); }
+#archiveList .archive-row button { border:1px solid rgba(207,162,83,.55); border-radius:9px; padding:5px 9px; font-size:12px; }
