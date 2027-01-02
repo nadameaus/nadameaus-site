@@ -45,7 +45,6 @@
   $("changeEmail").addEventListener("click", () => { pendingIdentity = ""; verifyPanel.classList.add("hidden"); authPanel.classList.remove("hidden"); say(""); });
 
   if (!ready) {
-    $("accountStatus").textContent = "认证服务尚未配置。";
     $("googleLogin").disabled = true; $("sendOtp").disabled = true;
     say("登录服务暂不可用，请稍后再试。", true);
     return;
@@ -67,7 +66,6 @@
     loading(button,false,"发送验证码");
     if (error) { pendingIdentity=""; say(error.message,true); return; }
     authPanel.classList.add("hidden"); verifyPanel.classList.remove("hidden");
-    $("accountStatus").textContent = "验证码已发送至 " + identity;
     say("验证码已发送，请检查邮箱。");
     $("authCode").focus();
   });
@@ -107,9 +105,8 @@
     const result=editingArchiveId
       ? await client.from("user_archives").update({title,content}).eq("id",editingArchiveId)
       : await client.from("user_archives").insert({user_id:currentUser.id,title,story_id:crypto.randomUUID?crypto.randomUUID():"story-"+Date.now(),content});
-    loading(button,false,editingArchiveId?"保存修改":"创建存档");
-    if(result.error){say(result.error.message,true);return;}
-    editingArchiveId=null;$("archiveForm").reset();say("已保存。");loadArchives();
+    if(result.error){loading(button,false,editingArchiveId?"保存修改":"创建存档");say(result.error.message,true);return;}
+    editingArchiveId=null;loading(button,false,"创建存档");$("archiveForm").reset();say("已保存。");loadArchives();
   });
   $("signOut").addEventListener("click",async()=>{const {error}=await client.auth.signOut();if(error)say(error.message,true);else{pendingIdentity="";showSession(null);say("已退出登录。");}});
 })();
