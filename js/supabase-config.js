@@ -1,8 +1,8 @@
 /* Supabase public browser configuration.
- * Paste your Project URL and publishable/anon key here.
- * NEVER put a service_role key in this file.
+ * This file contains only the public Project URL and publishable key.
+ * NEVER put a secret or service_role key in this file.
  */
 window.NADEMSTECH_SUPABASE = {
-  url: "https://YOUR-PROJECT-REF.supabase.co",
-  anonKey: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+  url: "https://rghgvqetidegrgfhzqff.supabase.co",
+  anonKey: "sb_publishable_QYQcYRoEN8kdzxmbijQwsA_qRv6GtCB"
 };
