@@ -43,7 +43,7 @@
   $("qqMode").addEventListener("click", () => setMode("qq"));
   $("changeEmail").addEventListener("click", () => { pendingIdentity = ""; verifyPanel.classList.add("hidden"); authPanel.classList.remove("hidden"); say(""); });
 
-  const phrases = ["Devenez qui vous voulez. Créez sans limites.", "Become anyone. Create anything.", "故事，由你定义。"];
+  const phrases = ["化身任何人，创造任何事。", "Devenez qui vous voulez. Créez sans limites.", "Become anyone. Create anything."];
   const typed = $("typedPhrase");
   let phraseIndex = 0, charIndex = 0, deleting = false;
   function typeNext() {
