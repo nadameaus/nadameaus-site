@@ -10,6 +10,7 @@
   const authPanel = $("authPanel");
   const signedPanel = $("signedInPanel");
   let client = null;
+  let currentUser = null;
   let mode = "email";
   let pendingIdentity = "";
   let editingArchiveId = null;
@@ -32,6 +33,7 @@
   }
   function showSession(session) {
     const user = session && session.user;
+    currentUser = user || null;
     authPanel.classList.toggle("hidden", !!user);
     signedPanel.classList.toggle("hidden", !user);
     if (user) {
@@ -179,7 +181,9 @@
     if (!title) return;
     const button = $("archiveForm").querySelector("button[type=submit]");
     button.disabled = true;
+    if (!currentUser) { say("请先登录后再创建存档。", true); button.disabled = false; return; }
     const payload = {
+      user_id: currentUser.id,
       title,
       story_id: editingArchiveId ? undefined : (window.crypto && crypto.randomUUID ? crypto.randomUUID() : "story-" + Date.now()),
       content: { version: 1, kind: "oc_story_archive", messages: [], notes }
