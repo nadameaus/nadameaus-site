@@ -44,7 +44,7 @@
   $("changeEmail").addEventListener("click", () => { pendingIdentity = ""; verifyPanel.classList.add("hidden"); authPanel.classList.remove("hidden"); say(""); });
 
   const phrases = ["化身任何人，创造任何事。", "Devenez qui vous voulez. Créez sans limites.", "Become anyone. Create anything."];
-  const typed = $("typedPhrase");
+  const typed = $("typedHeading");
   let phraseIndex = 0, charIndex = 0, deleting = false;
   function typeNext() {
     const phrase = phrases[phraseIndex];
