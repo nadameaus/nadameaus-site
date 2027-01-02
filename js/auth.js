@@ -6,7 +6,7 @@
   const authPanel = $("otpRequestForm");
   const verifyPanel = $("otpVerifyForm");
   const signedPanel = $("signedInPanel");
-  let client = null, currentUser = null, mode = "email", pendingIdentity = "", editingArchiveId = null;
+  let client = null, mode = "email", pendingIdentity = "";
 
   function say(text, error) { message.textContent = text || ""; message.classList.toggle("error", !!error); }
   function loading(button, active, label) {
@@ -28,21 +28,34 @@
     say("");
   }
   function showSession(session) {
-    currentUser = session && session.user || null;
-    authPanel.classList.toggle("hidden", !!currentUser);
-    $("googleLogin").classList.toggle("hidden", !!currentUser);
-    document.querySelector(".separator").classList.toggle("hidden", !!currentUser);
-    document.querySelector(".method-tabs").classList.toggle("hidden", !!currentUser);
-    verifyPanel.classList.toggle("hidden", !!currentUser || !pendingIdentity);
-    signedPanel.classList.toggle("hidden", !currentUser);
-    if (currentUser) {
-      $("accountIdentity").textContent = currentUser.email || currentUser.id;
-      loadArchives();
-    }
+    const user = session && session.user || null;
+    authPanel.classList.toggle("hidden", !!user);
+    $("googleLogin").classList.toggle("hidden", !!user);
+    document.querySelector(".login-divider").classList.toggle("hidden", !!user);
+    document.querySelector(".or-line").classList.toggle("hidden", !!user);
+    document.querySelector(".method-tabs").classList.toggle("hidden", !!user);
+    verifyPanel.classList.toggle("hidden", !!user || !pendingIdentity);
+    signedPanel.classList.toggle("hidden", !user);
+    $("accountStatus").classList.toggle("hidden", !!user);
+    if (user) $("accountIdentity").textContent = user.email || user.id;
   }
   $("emailMode").addEventListener("click", () => setMode("email"));
   $("qqMode").addEventListener("click", () => setMode("qq"));
   $("changeEmail").addEventListener("click", () => { pendingIdentity = ""; verifyPanel.classList.add("hidden"); authPanel.classList.remove("hidden"); say(""); });
+
+  const phrases = ["Devenez qui vous voulez. Créez sans limites.", "Become anyone. Create anything.", "故事，由你定义。"];
+  const typed = $("typedPhrase");
+  let phraseIndex = 0, charIndex = 0, deleting = false;
+  function typeNext() {
+    const phrase = phrases[phraseIndex];
+    charIndex += deleting ? -1 : 1;
+    typed.textContent = phrase.slice(0, charIndex);
+    let delay = deleting ? 34 : 66;
+    if (!deleting && charIndex === phrase.length) { deleting = true; delay = 1550; }
+    else if (deleting && charIndex === 0) { deleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; delay = 320; }
+    window.setTimeout(typeNext, delay);
+  }
+  typeNext();
 
   if (!ready) {
     $("googleLogin").disabled = true; $("sendOtp").disabled = true;
@@ -66,8 +79,7 @@
     loading(button,false,"发送验证码");
     if (error) { pendingIdentity=""; say(error.message,true); return; }
     authPanel.classList.add("hidden"); verifyPanel.classList.remove("hidden");
-    say("验证码已发送，请检查邮箱。");
-    $("authCode").focus();
+    say("验证码已发送，请检查邮箱。"); $("authCode").focus();
   });
   $("otpVerifyForm").addEventListener("submit", async e => {
     e.preventDefault();
@@ -78,35 +90,7 @@
     if(error){say(error.message,true);return;}
     pendingIdentity=""; showSession(data.session); say("登录成功。");
   });
+  $("signOut").addEventListener("click",async()=>{const {error}=await client.auth.signOut();if(error)say(error.message,true);else{pendingIdentity="";showSession(null);say("已退出登录。");}});
   client.auth.onAuthStateChange((_event,session)=>showSession(session));
   client.auth.getSession().then(({data})=>showSession(data.session));
-
-  async function loadArchives() {
-    const list=$("archiveList"); list.replaceChildren();
-    const {data,error}=await client.from("user_archives").select("id,story_id,title,content,updated_at").order("updated_at",{ascending:false});
-    if(error){list.textContent="存档加载失败："+error.message;return;}
-    if(!data || !data.length){list.textContent="暂无存档。";return;}
-    data.forEach(archive=>{
-      const row=document.createElement("article");row.className="archive-row";
-      const title=document.createElement("strong");title.textContent=archive.title;
-      const note=document.createElement("p");note.textContent=(archive.content&&archive.content.notes)||"暂无备注";
-      const actions=document.createElement("div");actions.style.cssText="display:flex;justify-content:flex-end;gap:7px;margin-top:9px";
-      const edit=document.createElement("button");edit.type="button";edit.textContent="编辑";
-      edit.onclick=()=>{editingArchiveId=archive.id;$("archiveTitle").value=archive.title;$("archiveContent").value=(archive.content&&archive.content.notes)||"";$("archiveForm").querySelector("button .button-label").textContent="保存修改";};
-      const del=document.createElement("button");del.type="button";del.textContent="删除";
-      del.onclick=async()=>{if(!confirm("确定删除这份存档吗？"))return;const {error}=await client.from("user_archives").delete().eq("id",archive.id);if(error)say(error.message,true);else loadArchives();};
-      actions.append(edit,del);row.append(title,note,actions);list.append(row);
-    });
-  }
-  $("archiveForm").addEventListener("submit",async e=>{
-    e.preventDefault();const title=$("archiveTitle").value.trim(),notes=$("archiveContent").value,button=$("archiveForm").querySelector("button");
-    if(!title||!currentUser)return;loading(button,true);
-    const content={version:1,kind:"oc_story_archive",messages:[],notes};
-    const result=editingArchiveId
-      ? await client.from("user_archives").update({title,content}).eq("id",editingArchiveId)
-      : await client.from("user_archives").insert({user_id:currentUser.id,title,story_id:crypto.randomUUID?crypto.randomUUID():"story-"+Date.now(),content});
-    if(result.error){loading(button,false,editingArchiveId?"保存修改":"创建存档");say(result.error.message,true);return;}
-    editingArchiveId=null;loading(button,false,"创建存档");$("archiveForm").reset();say("已保存。");loadArchives();
-  });
-  $("signOut").addEventListener("click",async()=>{const {error}=await client.auth.signOut();if(error)say(error.message,true);else{pendingIdentity="";showSession(null);say("已退出登录。");}});
 })();
